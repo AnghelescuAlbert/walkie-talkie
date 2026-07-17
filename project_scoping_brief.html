@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Scoping Brief - FRDM-MCXA153 Digital Walkie-Talkie</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5f6b7a;
+      --line: #d8dee8;
+      --panel: #f7f9fc;
+      --accent: #0f766e;
+      --accent-2: #1d4ed8;
+      --warn: #b45309;
+      --risk: #b91c1c;
+      --ok: #15803d;
+      --badge: #eef6f5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      max-width: 820px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      padding-top: 8px;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    section {
+      margin: 24px 0;
+    }
+
+    ul,
+    ol {
+      margin: 8px 0 0 22px;
+      padding: 0;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #edf3f8;
+      font-weight: 700;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid #b7d9d4;
+      background: var(--badge);
+      color: #064e45;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .badge.warn {
+      border-color: #f0c27b;
+      background: #fff8eb;
+      color: var(--warn);
+    }
+
+    .badge.risk {
+      border-color: #f0a5a5;
+      background: #fff1f1;
+      color: var(--risk);
+    }
+
+    .badge.ok {
+      border-color: #9bd0aa;
+      background: #effaf2;
+      color: var(--ok);
+    }
+
+    .summary {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .panel h3 {
+      color: var(--accent-2);
+    }
+
+    .compact td:first-child {
+      width: 28%;
+      font-weight: 700;
+    }
+
+    .callout {
+      border-left: 5px solid var(--warn);
+      background: #fff8eb;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .risk-block {
+      border-left-color: var(--risk);
+      background: #fff5f5;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .small {
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      main {
+        width: min(100% - 22px, 1120px);
+        padding-top: 20px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 1.55rem;
+      }
+
+      table {
+        font-size: 0.88rem;
+      }
+    }
+
+    @media print {
+      body {
+        color: #000;
+      }
+
+      main {
+        width: 100%;
+        padding: 0;
+      }
+
+      section {
+        break-inside: avoid;
+      }
+
+      .panel,
+      .summary,
+      .callout {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="muted small">Agent 0: Embedded Project Idea Scoping Agent | Version 2.2</p>
+      <h1>FRDM-MCXA153 Digital Walkie-Talkie Scoping Brief</h1>
+      <div class="meta">
+        <span class="badge ok">Ready with assumptions</span>
+        <span class="badge">Mandatory board: NXP FRDM-MCXA153</span>
+        <span class="badge">MCU: NXP MCXA153</span>
+        <span class="badge warn">Human approval gates required</span>
+      </div>
+      <div class="summary">
+        <p>A two-unit half-duplex digital walkie-talkie prototype using the mandatory NXP FRDM-MCXA153 board as the controller for voice capture, packet radio transfer, PWM-based audio playback, user controls, and status display.</p>
+        <p>The source brief specifies MAX4466 microphone input, nRF24L01+ PA/LNA radio, PWM audio reconstruction, PAM8403 amplifier output, OLED status display, and 18650 battery power. Exact MCU pins and SDK APIs are intentionally left for later board and SDK configuration work.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Fixed Platform</h2>
+      <table class="compact">
+        <tr><td>Board</td><td>NXP FRDM-MCXA153</td></tr>
+        <tr><td>MCU</td><td>NXP MCXA153</td></tr>
+        <tr><td>Status</td><td>Mandatory user constraint, not a recommendation</td></tr>
+        <tr><td>Pin policy</td><td>Use generic capabilities such as GPIO, ADC, PWM, SPI, I2C, UART, USB, timer, and DMA until exact pins are verified.</td></tr>
+        <tr><td>Logic policy</td><td>Assume 3.3 V logic unless verified otherwise. A 5 V power rail for the amplifier must not be treated as 5 V MCU I/O compatibility.</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Project Scope</h2>
+      <table class="compact">
+        <tr><td>Main objective</td><td>Build a demonstrable push-to-talk voice communicator that teaches real-time audio sampling, buffering, SPI radio communication, PWM audio reconstruction, power design, and staged embedded-system validation.</td></tr>
+        <tr><td>Operating environment</td><td>Indoor lab, classroom, or short-range demonstration environment with controlled RF conditions and supervised battery-powered prototype testing.</td></tr>
+        <tr><td>Main behavior</td><td>One unit captures low-rate voice while PTT is held, sends packets over nRF24L01+, and the paired unit buffers and plays the audio through a PWM-filter-amplifier-speaker path.</td></tr>
+        <tr><td>Out of scope</td><td>Commercial RF product design, full-duplex voice, long-range guarantees, exact pin assignment, exact SDK API selection, high-fidelity audio, unsafe battery operation, and direct speaker drive from MCU pins.</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Ambition Levels</h2>
+      <div class="grid">
+        <article class="panel">
+          <h3>Core Student Version</h3>
+          <span class="badge">Intermediate</span>
+          <p>Single-unit audio and control trainer using PTT, MAX4466 microphone capture, PWM output, passive filter, amplifier, and optional OLED or serial diagnostics.</p>
+          <ul>
+            <li>PTT button state machine and debounce</li>
+            <li>ADC microphone sampling with conservative buffering</li>
+            <li>PWM audio test tone or short playback path</li>
+            <li>Local loopback after separate input and output validation</li>
+            <li>Status via LEDs, OLED, or serial logs</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3>Recommended Version</h3>
+          <span class="badge">Intermediate</span>
+          <p>Two complete FRDM-MCXA153 endpoints with half-duplex live voice over nRF24L01+ PA/LNA modules, OLED status, diagnostics, and staged bring-up.</p>
+          <ul>
+            <li>Two symmetric microphone/speaker/PTT endpoints</li>
+            <li>Low-rate voice target such as 8 kHz 8-bit if confirmed feasible</li>
+            <li>SPI radio packets with simple framing or sequence counters</li>
+            <li>Receive buffering, underrun handling, and packet-loss diagnostics</li>
+            <li>Explicit power rail and decoupling validation</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3>Advanced Extension</h3>
+          <span class="badge warn">Advanced</span>
+          <p>Optional richer communicator with diagnostics, battery monitoring, configurable audio behavior, improved filtering, and enclosure-aware acoustic testing.</p>
+          <ul>
+            <li>Adaptive jitter buffer or dropout concealment</li>
+            <li>Simple companding or voice compression experiment</li>
+            <li>Battery voltage display through a safe divider</li>
+            <li>PC-side plots for logs, levels, and packet timing</li>
+            <li>Optional active filter only if measurement justifies it</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Likely Hardware</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Purpose</th>
+            <th>Likely Interface</th>
+            <th>Version</th>
+            <th>Notes and Risks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>MAX4466 electret microphone preamp</td>
+            <td>Speech capture</td>
+            <td>ADC-capable input</td>
+            <td>Core</td>
+            <td>Confirm output swing and ADC safety. Watch gain, clipping, rail noise, and RF pickup.</td>
+          </tr>
+          <tr>
+            <td>PWM filter, coupling capacitor, PAM8403 amplifier, 1 W speaker</td>
+            <td>Voice playback</td>
+            <td>PWM-capable output into analog filter and amplifier</td>
+            <td>Core</td>
+            <td>Do not drive speaker from MCU pins. Validate carrier rejection, DC blocking, current draw, volume, and feedback.</td>
+          </tr>
+          <tr>
+            <td>nRF24L01+ PA/LNA</td>
+            <td>Packet radio link</td>
+            <td>SPI-capable pins plus generic control/interrupt GPIO as needed</td>
+            <td>Recommended</td>
+            <td>High TX current peaks require local bulk capacitance and a capable 3.3 V rail. Exact pins are not assigned here.</td>
+          </tr>
+          <tr>
+            <td>0.96 inch I2C OLED</td>
+            <td>Status and diagnostics</td>
+            <td>I2C-capable pins</td>
+            <td>Recommended</td>
+            <td>Verify voltage, pull-ups, address, driver memory use, and update scheduling.</td>
+          </tr>
+          <tr>
+            <td>PTT button</td>
+            <td>Half-duplex TX control</td>
+            <td>GPIO-capable input</td>
+            <td>Core</td>
+            <td>Use software or hardware debounce after input circuit review.</td>
+          </tr>
+          <tr>
+            <td>18650, TP4056, MT3608, 3.3 V regulator</td>
+            <td>Portable power</td>
+            <td>Power subsystem</td>
+            <td>Recommended</td>
+            <td>Requires human review for Li-ion safety, rail noise, current budget, regulator heat, and FRDM board power-entry method.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Interaction Flow</h2>
+      <ol>
+        <li>Power on both FRDM-MCXA153 units.</li>
+        <li>Initialize controls, ADC sampling, PWM output, SPI radio, OLED, buffers, and diagnostics.</li>
+        <li>Show idle, receive-ready, link/test, and battery state where implemented.</li>
+        <li>When PTT is held, capture microphone audio, buffer samples, packetize them, and transmit over nRF24L01+.</li>
+        <li>The paired unit receives packets, buffers samples, updates status, and drives PWM audio output.</li>
+        <li>The filter, coupling capacitor, amplifier, and speaker produce audible voice.</li>
+        <li>When PTT is released, the transmitting unit returns to receive or idle mode.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Build and Test Sequence</h2>
+      <ol>
+        <li>Bring up a minimal FRDM-MCXA153 project with LED and PTT input.</li>
+        <li>Validate output-only audio using a generated tone or stored sample through PWM, filter, coupling capacitor, amplifier, and speaker.</li>
+        <li>Measure PWM/filter behavior with an oscilloscope where available.</li>
+        <li>Validate microphone input alone through ADC sampling and diagnostics.</li>
+        <li>Run local loopback without RF to expose buffer and jitter issues.</li>
+        <li>Add OLED status with carefully limited update rate.</li>
+        <li>Bring up nRF24L01+ SPI communication with packet counters and simple payloads.</li>
+        <li>Integrate two-unit half-duplex voice and tune buffers, packet mode, and diagnostics.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Assumptions</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Assumption</th><th>Why It Exists</th><th>Approval</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A-001</td><td>Recommended scope is two endpoints with half-duplex live voice.</td><td>The source brief describes two paired FRDM-MCXA153 units.</td><td><span class="badge warn">Required</span></td></tr>
+          <tr><td>A-002</td><td>Fallback to local loopback or snippets is acceptable if live RF audio is unstable.</td><td>This protects feasibility while preserving learning value.</td><td><span class="badge warn">Required</span></td></tr>
+          <tr><td>A-003</td><td>Named modules are acceptable after electrical rating verification.</td><td>Breakout modules vary in voltage, pull-ups, current, and noise behavior.</td><td><span class="badge warn">Required</span></td></tr>
+          <tr><td>A-004</td><td>The 18650 power system is a proposed prototype architecture, not an already approved safety design.</td><td>Li-ion charging and direct board power entry require review.</td><td><span class="badge warn">Required</span></td></tr>
+          <tr><td>A-005</td><td>Sample rate, PWM carrier, filter values, packet mode, and DMA use remain design targets until confirmed.</td><td>Agent 0 should not freeze exact SDK APIs or unverified implementation details.</td><td><span class="badge warn">Required</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Open Questions</h2>
+      <ul>
+        <li>What minimum speech intelligibility, latency, and range are required for the demo?</li>
+        <li>Will students have access to an oscilloscope or logic analyzer?</li>
+        <li>Are the exact MAX4466, PAM8403, OLED, TP4056, MT3608, regulator, and nRF24L01+ module variants already selected?</li>
+        <li>Is battery operation required for grading, or can early assessment use bench or USB-compatible power?</li>
+        <li>Is no-ack radio behavior acceptable if it produces brief audible dropouts?</li>
+        <li>What exact FRDM-MCXA153 board power-entry method is approved?</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Risks</h2>
+      <div class="callout risk-block">
+        <p><strong>Highest technical risk:</strong> PWM-to-audio reconstruction quality. Carrier leakage, DC offset, noise, and distortion need measurement and staged validation.</p>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Risks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Technical</td><td>ADC/PWM timing jitter, radio packet loss, display/debug timing interference, OLED memory use, and audio distortion.</td></tr>
+          <tr><td>Voltage and power</td><td>5 V module assumptions, RF current peaks, amplifier noise, regulator heat, direct 3.3 V board powering, and insufficient decoupling.</td></tr>
+          <tr><td>Safety</td><td>Li-ion charging, exposed wiring, short circuits, overheated regulators, and loud test tones.</td></tr>
+          <tr><td>Memory</td><td>Audio buffers, RF buffers, display buffers, stack, and diagnostics compete for limited RAM.</td></tr>
+          <tr><td>Privacy and security</td><td>Voice may contain personal information, and basic nRF24 traffic should not be treated as private.</td></tr>
+          <tr><td>Advanced features</td><td>Compression, adaptive buffering, active filters, and enclosure work can distract from the working demo if started too early.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Human Approval Required</h2>
+      <ul>
+        <li>Approve the recommended scope as two FRDM-MCXA153 units with live half-duplex low-rate voice.</li>
+        <li>Approve fallback criteria for local loopback or short snippets if live RF audio is not stable.</li>
+        <li>Approve all external modules and verify voltage, current, pull-ups, and signal-level compatibility.</li>
+        <li>Approve the Li-ion battery, charger/protection, boost converter, regulator, and board power-entry approach.</li>
+        <li>Approve whether nRF24L01+ no-ack mode and audible dropout behavior are acceptable.</li>
+        <li>Approve final demo safety rules for battery handling, speaker volume, and exposed wiring.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Agent 1 Handoff</h2>
+      <table class="compact">
+        <tr><td>Ready for requirements engineering</td><td>Yes</td></tr>
+        <tr><td>Recommended scope</td><td>Recommended version</td></tr>
+        <tr><td>Readiness status</td><td>Ready with assumptions</td></tr>
+        <tr><td>Critical missing information</td><td>Accepted audio quality, latency, and range; confirmed module variants; approved board power-entry method; available lab equipment; battery-powered grading decision.</td></tr>
+        <tr><td>Next agent</td><td>Requirements Engineering Assistant Agent</td></tr>
+      </table>
+      <p class="muted small">Generated as a self-contained HTML5 report. No external CSS, fonts, scripts, images, or CDN assets are referenced.</p>
+    </section>
+  </main>
+</body>
+</html>

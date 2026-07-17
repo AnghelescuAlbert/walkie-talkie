@@ -1,0 +1,530 @@
+{
+  "agent": {
+    "name": "Embedded Project Idea Scoping Agent",
+    "version": "2.2",
+    "context": "Embedded Engineering and Gen AI Summer School for third-year Computer Science students",
+    "purpose": "Convert a vague embedded project idea into a structured scoping brief for requirements engineering"
+  },
+  "source_input": {
+    "original_project_idea": "Project brief file: .agents/project_brief_digital_walkie_talkie.md. The brief describes a pocket-sized digital walkie-talkie built around two NXP FRDM-MCXA153 boards, with MAX4466 microphone preamp input, nRF24L01+ PA/LNA radio link, PWM audio reconstruction, PAM8403 amplifier output, OLED status display, and 18650 battery power.",
+    "input_quality": "clear"
+  },
+  "fixed_platform": {
+    "board": "NXP FRDM-MCXA153",
+    "mcu": "NXP MCXA153",
+    "status": "mandatory user constraint",
+    "pin_policy": "Use generic capabilities unless exact pins are provided",
+    "logic_level_policy": "Assume 3.3 V logic unless verified otherwise"
+  },
+  "project": {
+    "name": "FRDM-MCXA153 Digital Walkie-Talkie",
+    "short_summary": "A two-unit half-duplex digital walkie-talkie prototype using the mandatory NXP FRDM-MCXA153 board as the controller for voice capture, packet radio transfer, PWM-based audio playback, user controls, and status display.",
+    "main_objective": "Build a demonstrable push-to-talk voice communicator that teaches real-time audio sampling, buffering, SPI radio communication, PWM audio reconstruction, power design, and staged embedded-system validation.",
+    "intended_user": "third-year Computer Science student",
+    "operating_environment": "Indoor lab, classroom, or short-range demonstration environment with controlled RF conditions and supervised battery-powered prototype testing.",
+    "main_behavior": "Each handheld unit waits in idle or receive mode. When the user presses the push-to-talk button, the unit captures microphone audio through an analog preamp and ADC path, packetizes low-rate voice samples, transmits them over an external nRF24L01+ radio module, and the paired unit receives, buffers, reconstructs, filters, amplifies, and plays the voice through a small speaker.",
+    "inputs": [
+      "Momentary push-to-talk button through a GPIO-capable input",
+      "Electret microphone audio through a MAX4466 preamp and ADC-capable input",
+      "Incoming nRF24L01+ packet data through a SPI-capable interface",
+      "Optional power switch",
+      "Optional buttons for volume, channel, diagnostics, or test mode"
+    ],
+    "outputs": [
+      "PWM-derived audio signal through passive filtering, coupling capacitor, PAM8403 amplifier, and 1 W speaker",
+      "0.96 inch I2C OLED status display",
+      "Optional status LEDs for power, transmit, receive, and error states",
+      "Serial or USB debug logs for bring-up and testing",
+      "Optional diagnostic counters for packet loss, buffer underrun, and battery state"
+    ],
+    "interaction_flow": [
+      "User powers on both FRDM-MCXA153-based units.",
+      "Each unit initializes GPIO controls, ADC sampling path, PWM output path, SPI radio, OLED, buffers, and diagnostic state.",
+      "OLED or LEDs show idle, receive-ready, battery, and link/test status.",
+      "User presses and holds the push-to-talk button on one unit.",
+      "Transmitting unit enters TX mode, captures low-rate voice samples, buffers them, packetizes them, and sends them using the selected nRF24L01+ radio mode.",
+      "Receiving unit stays in RX mode, accepts packets, buffers samples, updates status, and drives PWM audio output.",
+      "Analog filter, coupling capacitor, amplifier, and speaker convert the PWM-derived signal into audible voice.",
+      "When the user releases push-to-talk, the transmitting unit returns to receive or idle mode.",
+      "During development, students validate output-only, input-only, local loopback, and then two-unit radio operation in sequence."
+    ],
+    "out_of_scope": [
+      "Replacing the FRDM-MCXA153 with another main controller board",
+      "Inventing exact MCU pin assignments before board routing and peripheral mux review",
+      "Inventing exact SDK function names or driver APIs before MCUXpresso configuration",
+      "Commercial walkie-talkie product design or RF certification",
+      "Long-range guaranteed radio coverage",
+      "Full-duplex voice operation",
+      "High-fidelity music-quality audio",
+      "Driving a speaker directly from MCU pins",
+      "Connecting 5 V logic signals to MCU pins without level verification or level shifting",
+      "Unsupervised Li-ion battery charging or enclosure operation before safety review"
+    ]
+  },
+  "problem_space": {
+    "purpose": "Turn a recognizable walkie-talkie idea into a staged embedded prototype that exposes students to audio, timing, communication, power, and debugging tradeoffs.",
+    "physical_process_monitored_or_controlled": "Human speech sound pressure is converted by an electret microphone and preamp into an analog signal, digitized by the MCU ADC, transported as packets over a short-range radio link, and reconstructed by PWM filtering and amplification into audible sound.",
+    "success_criteria": [
+      "Both units use the NXP FRDM-MCXA153 board as the mandatory main controller.",
+      "The core version demonstrates stable push-to-talk control, microphone capture, and local audio or diagnostics without RF dependency.",
+      "The recommended version demonstrates live half-duplex voice or intelligible low-latency speech between two units in a controlled lab setting.",
+      "The system provides visible status for idle, transmit, receive, link/test, battery, and error conditions.",
+      "Audio bring-up follows the planned sequence: output chain, input chain, local loopback, then radio link.",
+      "No exact pins or SDK APIs are fixed before Agent 1 and later implementation work verify board capabilities and configuration.",
+      "Power, Li-ion charging, 5 V amplifier rail, 3.3 V logic rail, and RF current peaks receive explicit human review."
+    ],
+    "known_constraints": [
+      "FRDM-MCXA153 and NXP MCXA153 are mandatory.",
+      "The project brief expects two complete endpoints.",
+      "The selected radio technology is nRF24L01+ PA/LNA over SPI.",
+      "The selected microphone front end is a MAX4466 electret microphone preamp module.",
+      "The selected audio output path is PWM plus passive RC filtering, coupling capacitor, PAM8403 amplifier, and 1 W speaker.",
+      "The selected display is a 0.96 inch I2C OLED, likely SSD1306-class.",
+      "The brief targets low-rate voice, with 8 kHz and 8-bit audio mentioned as design targets.",
+      "The brief identifies 32 KB RAM as a tight buffer constraint.",
+      "nRF24L01+ packet payload size and no-ack behavior constrain buffering and packetization strategy.",
+      "The power architecture includes a single 18650 cell, TP4056 charger with protection, MT3608 boost converter, 5 V amplifier rail, and 3.3 V regulated logic rail."
+    ],
+    "unknown_constraints": [
+      "Exact FRDM-MCXA153 header pins and peripheral mux selections.",
+      "Exact MCUXpresso SDK examples, driver names, and DMA availability for the chosen peripherals.",
+      "Measured PWM filter response, carrier rejection, noise floor, and speech intelligibility on the actual hardware.",
+      "Actual current draw, regulator thermal behavior, and rail noise under RF transmit and speaker load.",
+      "Whether the chosen modules are all genuine, 3.3 V-logic-compatible, and available in the lab kit.",
+      "Acceptable audio latency, packet loss rate, range, and volume for the final demo.",
+      "Whether oscilloscope and RF/audio debugging equipment will be available to students.",
+      "Final enclosure layout and acoustic spacing between speaker and microphone."
+    ]
+  },
+  "project_ambition": {
+    "core_student_version": {
+      "description": "Single-unit audio and control trainer using the FRDM-MCXA153, MAX4466 microphone preamp, push-to-talk button, PWM audio output chain, and optional OLED or serial diagnostics. Students first prove the audio output path with a generated tone or stored sample, then prove microphone capture, then run local loopback without the radio link.",
+      "expected_difficulty": "intermediate",
+      "expected_features": [
+        "PTT button state machine with software debounce",
+        "ADC-based microphone sampling using generic ADC and timer capabilities",
+        "Small circular audio buffer sized conservatively for limited RAM",
+        "PWM audio playback through passive RC filter, coupling capacitor, external amplifier, and speaker",
+        "OLED or serial status for idle, capture, playback, underrun, and error states",
+        "Bring-up tests for output-only, input-only, and local loopback modes"
+      ],
+      "why_it_is_suitable": "It contains the most important embedded concepts while keeping RF pairing, two-device synchronization, and packet loss out of the first milestone."
+    },
+    "recommended_summer_school_version": {
+      "description": "Two complete FRDM-MCXA153 walkie-talkie units with half-duplex live voice over nRF24L01+ PA/LNA modules, MAX4466 microphone input, PWM-filtered PAM8403 speaker output, OLED status, and staged diagnostics.",
+      "expected_difficulty": "intermediate",
+      "expected_features": [
+        "Two symmetric endpoints with microphone, speaker, PTT, OLED, and nRF24L01+ module",
+        "Half-duplex push-to-talk protocol",
+        "Low-rate voice sampling target such as 8 kHz 8-bit if confirmed feasible in implementation",
+        "SPI radio packetization with sequence counters or simple framing",
+        "Receive buffering and underrun/dropout handling",
+        "No-ack or low-latency radio mode evaluated against acceptable packet loss",
+        "Serial diagnostics for packet counts, drops, buffer levels, and state transitions",
+        "Power-rail decoupling and module-level current checks"
+      ],
+      "why_it_is_interesting": "It behaves like a real digital walkie-talkie and forces practical tradeoffs between audio quality, latency, packet reliability, power noise, and memory limits.",
+      "why_it_is_still_feasible": "The project can be staged so a useful demo exists at each milestone, and the final voice link can degrade gracefully to short snippets, lower sample rate, or diagnostic audio if live streaming is too demanding."
+    },
+    "advanced_extension": {
+      "description": "Enhanced portable digital voice communicator with stronger diagnostics, configurable audio modes, improved filtering or compression, battery monitoring, enclosure-aware acoustic testing, and optional PC-side visualization.",
+      "expected_difficulty": "advanced",
+      "advanced_features": [
+        "Adaptive jitter buffer or dropout concealment for brief radio packet loss",
+        "Simple companding or low-complexity voice compression experiment",
+        "Battery voltage monitoring through a safe divider and ADC input",
+        "OLED diagnostics for buffer fill, packet loss, radio state, and battery estimate",
+        "PC-side logging and plots for audio levels, timing, and packet statistics",
+        "Alternative active output filter evaluation if passive filtering is insufficient",
+        "Mechanical acoustic layout study to reduce speaker-to-microphone feedback",
+        "Optional GenAI-assisted test-plan generation, log interpretation, and documentation review"
+      ],
+      "extra_components": [
+        "Safe battery voltage divider for ADC monitoring",
+        "Optional active filter components if bench testing shows passive filter limits",
+        "Optional additional buttons or encoder for volume/channel/test mode",
+        "Optional enclosure and acoustic damping material",
+        "Optional external logic analyzer or oscilloscope for validation",
+        "Optional PC host script for plotting logs"
+      ],
+      "technical_challenges": [
+        "Balancing audio latency, packet loss, and buffer size within limited RAM",
+        "Maintaining stable ADC and PWM timing while handling SPI radio traffic and UI updates",
+        "Reducing PWM carrier leakage and quantization noise with a passive filter",
+        "Preventing power rail noise from RF and Class-D amplifier stages from contaminating microphone input",
+        "Handling nRF24L01+ PA/LNA transmit current peaks without brownouts",
+        "Keeping Li-ion charging and power distribution safe for student prototypes",
+        "Avoiding acoustic feedback in a compact enclosure"
+      ],
+      "risk_controls": [
+        "Treat the advanced extension as optional after the recommended version works.",
+        "Validate output audio chain before adding microphone or RF.",
+        "Validate microphone capture before adding RF.",
+        "Validate local loopback before two-unit wireless testing.",
+        "Use current-limited bench supply or USB power during early bring-up where appropriate.",
+        "Verify every module's logic levels and power requirements before connecting it to the FRDM board.",
+        "Use external amplification and never drive the speaker directly from the MCU.",
+        "Require human review for Li-ion charging, protection, enclosure, and direct 3.3 V board powering decisions."
+      ],
+      "can_be_optional": true
+    }
+  },
+  "target_hardware": {
+    "main_board": {
+      "name": "NXP FRDM-MCXA153",
+      "mcu": "NXP MCXA153",
+      "reasoning": "Mandatory board for all summer school projects",
+      "approval_status": "user_provided"
+    },
+    "sensors": [
+      {
+        "name": "MAX4466 electret microphone preamp module",
+        "purpose": "Capture speech audio with enough gain for MCU ADC sampling.",
+        "likely_interface": "ADC-capable input plus power and ground",
+        "used_in_version": "core",
+        "voltage_or_signal_notes": "Use only after confirming supply range, output swing, biasing, and that the ADC input remains inside the MCU safe range.",
+        "risks": [
+          "Noise pickup from RF, boost converter, or amplifier rails",
+          "Gain set too high may clip speech",
+          "Gain set too low may reduce intelligibility",
+          "Analog output must not exceed ADC input limits"
+        ]
+      },
+      {
+        "name": "Optional battery voltage monitor",
+        "purpose": "Estimate battery state for portable operation and OLED display.",
+        "likely_interface": "ADC-capable input through a validated voltage divider",
+        "used_in_version": "advanced",
+        "voltage_or_signal_notes": "Divider values must keep maximum battery or rail voltage below the ADC input limit and avoid excessive drain.",
+        "risks": [
+          "Incorrect divider could overvoltage an MCU input",
+          "Battery estimate may be inaccurate under speaker or RF load"
+        ]
+      }
+    ],
+    "actuators_outputs": [
+      {
+        "name": "PWM audio reconstruction filter",
+        "purpose": "Convert high-frequency PWM duty-cycle updates into an analog voice-band signal.",
+        "likely_interface": "PWM-capable output followed by passive RC low-pass filter and coupling capacitor",
+        "used_in_version": "core",
+        "voltage_or_power_notes": "Filter values must be selected and tested on the bench; the PWM output must feed a high-impedance/filter/amplifier input, not a speaker directly.",
+        "risks": [
+          "Insufficient carrier attenuation",
+          "Audible quantization noise",
+          "DC offset without coupling capacitor",
+          "Timing jitter causing distortion"
+        ]
+      },
+      {
+        "name": "PAM8403 Class-D amplifier module and 1 W speaker",
+        "purpose": "Amplify reconstructed audio for audible playback.",
+        "likely_interface": "Analog audio input from filter/coupling stage, separate power rail, speaker terminals",
+        "used_in_version": "core",
+        "voltage_or_power_notes": "The brief places the amplifier on a 5 V rail; verify input compatibility, grounding, current peaks, and isolation from 3.3 V logic/audio rails.",
+        "risks": [
+          "High current draw and supply noise",
+          "Possible feedback into microphone",
+          "Volume may be unsafe or distort",
+          "Grounding mistakes can inject switching noise into the ADC path"
+        ]
+      },
+      {
+        "name": "Status LEDs",
+        "purpose": "Provide simple visual indication for power, transmit, receive, and error states.",
+        "likely_interface": "GPIO-capable pins",
+        "used_in_version": "core",
+        "voltage_or_power_notes": "Use current-limiting resistors and respect MCU/board current limits.",
+        "risks": [
+          "Incorrect resistor choice can exceed I/O current ratings"
+        ]
+      }
+    ],
+    "user_inputs": [
+      {
+        "name": "Momentary push-to-talk button",
+        "purpose": "Control half-duplex transmit mode.",
+        "likely_interface": "GPIO-capable pin with pull-up or pull-down configuration",
+        "used_in_version": "core",
+        "notes": "Use software debounce or a simple hardware debounce capacitor after verifying the input circuit."
+      },
+      {
+        "name": "SPST power switch",
+        "purpose": "Disconnect or enable battery-powered prototype operation.",
+        "likely_interface": "Power path switch",
+        "used_in_version": "recommended",
+        "notes": "Switch current rating and placement must be reviewed with the Li-ion power architecture."
+      },
+      {
+        "name": "Optional mode, volume, or channel controls",
+        "purpose": "Support advanced diagnostics or user settings.",
+        "likely_interface": "GPIO-capable pins or ADC resistor ladder",
+        "used_in_version": "advanced",
+        "notes": "Keep optional until audio and RF paths are working."
+      }
+    ],
+    "display_ui": [
+      {
+        "name": "0.96 inch I2C OLED display",
+        "purpose": "Show operating state, TX/RX status, diagnostics, and optional battery estimate.",
+        "likely_interface": "I2C-capable pins",
+        "used_in_version": "recommended",
+        "notes": "Confirm display voltage, pull-up placement, I2C address, and library/driver availability later; avoid excessive display updates during audio timing-critical sections."
+      }
+    ],
+    "communication_debug": [
+      {
+        "name": "nRF24L01+ PA/LNA radio module",
+        "purpose": "Exchange audio packets between the two walkie-talkie units.",
+        "likely_interface": "SPI-capable pins plus GPIO-capable control/interrupt lines as required by the selected module",
+        "used_in_version": "recommended",
+        "notes": "The PA/LNA variant has higher peak current than the standard module and needs local bulk and ceramic decoupling; exact control pins must be assigned later."
+      },
+      {
+        "name": "USB or serial debug interface",
+        "purpose": "Log state transitions, sample rates, buffer levels, packet counts, dropped packets, and errors.",
+        "likely_interface": "USB interface or UART-capable pins",
+        "used_in_version": "core",
+        "notes": "Debug output should be rate-limited so it does not disturb audio timing."
+      },
+      {
+        "name": "Optional oscilloscope or logic analyzer",
+        "purpose": "Validate PWM carrier attenuation, ADC timing, SPI activity, and radio/control signals.",
+        "likely_interface": "External measurement equipment on safe test points",
+        "used_in_version": "advanced",
+        "notes": "Strongly recommended for the PWM audio reconstruction risk."
+      }
+    ],
+    "power_source": {
+      "recommended_power": "For early development, use supervised bench/USB-compatible power where appropriate. For the portable recommended prototype, the brief proposes one protected 18650 Li-ion cell, TP4056 charger/protection module, MT3608 boost converter to 5 V for the PAM8403 branch, and a regulated 3.3 V rail for FRDM-MCXA153 logic, nRF24L01+, MAX4466, and OLED after human electrical review.",
+      "notes": "The brief proposes feeding the FRDM board from a regulated 3.3 V rail and bypassing 5 V/VIN. This must be checked against the FRDM-MCXA153 board documentation before implementation. Li-ion charging, protection, regulator thermal behavior, grounding, and rail noise are human-review items.",
+      "risks": [
+        "Li-ion cells can be unsafe if overcharged, shorted, overheated, or used without protection.",
+        "Boost converter and Class-D amplifier switching noise can degrade microphone and ADC quality.",
+        "nRF24L01+ PA/LNA transmit current peaks may cause brownouts without local bulk capacitance.",
+        "AMS1117-style linear regulators can dissipate heat depending on input voltage and load.",
+        "Direct 3.3 V board powering must follow board documentation.",
+        "5 V amplifier power does not imply 5 V logic compatibility with MCU pins."
+      ]
+    },
+    "optional_advanced_components": [
+      {
+        "name": "Active audio filter stage",
+        "purpose": "Improve PWM carrier rejection if passive filtering is insufficient.",
+        "reason_to_include": "May improve output quality after measurement shows passive filter limitations.",
+        "reason_to_exclude": "Adds op-amp selection, biasing, power, layout, and debugging complexity.",
+        "risks": [
+          "Wrong op-amp or rail choice can clip or distort audio",
+          "Added analog complexity may exceed student schedule"
+        ]
+      },
+      {
+        "name": "Battery measurement divider",
+        "purpose": "Display approximate battery level and detect low-battery conditions.",
+        "reason_to_include": "Useful for portable demo and advanced diagnostics.",
+        "reason_to_exclude": "Not needed for core audio/RF validation and must be designed safely.",
+        "risks": [
+          "Overvoltage on ADC input if divider is wrong",
+          "Load-dependent battery readings may confuse users"
+        ]
+      },
+      {
+        "name": "Enclosure and acoustic damping",
+        "purpose": "Make the device handheld and reduce speaker-to-microphone feedback.",
+        "reason_to_include": "Improves demo realism and surfaces mechanical design constraints.",
+        "reason_to_exclude": "Can hide wiring/debug points and should come after bench validation.",
+        "risks": [
+          "Poor speaker and microphone placement can cause feedback",
+          "Battery enclosure must avoid shorts and heat buildup"
+        ]
+      }
+    ]
+  },
+  "software_context": {
+    "recommended_development_environment": "MCUXpresso IDE or a project environment already configured for NXP FRDM-MCXA153, with board support and debugging validated before adding custom audio and RF code.",
+    "recommended_sdk_or_libraries": [
+      "NXP MCUXpresso SDK support for FRDM-MCXA153, selected after confirming installed SDK version",
+      "Board startup, clock, GPIO, ADC, timer/PWM, SPI, I2C, DMA, and debug/serial examples where available",
+      "A small nRF24L01+ driver or student-written minimal driver after protocol requirements are defined",
+      "A lightweight SSD1306/OLED driver only after display interface and memory impact are reviewed"
+    ],
+    "programming_language": "C",
+    "existing_codebase": "new_project",
+    "suggested_starting_point": "Start with a minimal FRDM-MCXA153 project that blinks an LED and reads the PTT button. Then add PWM test tone output, passive filter and amplifier validation, ADC microphone capture, local loopback, OLED status, SPI radio bring-up, packet diagnostics, and finally two-unit half-duplex voice.",
+    "debugging_interfaces": [
+      "On-board debug probe or supported NXP debug interface",
+      "USB or UART serial logging",
+      "LED heartbeat/status indicators",
+      "Oscilloscope for PWM/filter/audio validation where available",
+      "Logic analyzer for SPI radio and timing diagnostics where available"
+    ],
+    "possible_gen_ai_usage": [
+      "requirements drafting",
+      "test case generation",
+      "code review",
+      "debugging support",
+      "documentation generation"
+    ]
+  },
+  "constraints": {
+    "target_board": "NXP FRDM-MCXA153 is mandatory",
+    "voltage": "Assume 3.3 V logic unless verified otherwise; 5 V amplifier power is a separate power-domain concern and must not be treated as MCU I/O compatibility.",
+    "power": "Portable battery operation requires protected Li-ion charging, regulated rails, local decoupling, current budgeting, thermal checks, and human review.",
+    "timing": "Voice quality depends on stable ADC sampling, stable PWM duty updates, bounded RF latency, and careful scheduling of display/debug work.",
+    "memory": "Audio buffers must be short because MCXA153 RAM is limited; requirements should explicitly budget RAM for audio, RF buffers, stack, display, and diagnostics.",
+    "safety": "Avoid high sound pressure, exposed battery shorts, overheated regulators, unsafe charging, and direct speaker drive from MCU pins.",
+    "privacy_security": "Voice audio may contain personal data; demos should avoid sensitive speech and define whether audio is stored, logged, or transmitted beyond the paired unit.",
+    "student_level": "third-year university Computer Science students"
+  },
+  "complexity": {
+    "core_level": "intermediate",
+    "recommended_level": "intermediate",
+    "advanced_level": "advanced",
+    "student_suitability": "suitable_with_simplification",
+    "reason": "The concept is educational and demonstrable, but the full recommended version combines real-time audio, analog filtering, packet radio, tight buffers, and battery power. Staging the work into audio output, audio input, loopback, then RF keeps it appropriate for students."
+  },
+  "facts_provided_by_user": [
+    "The project idea is stored in .agents/project_brief_digital_walkie_talkie.md.",
+    "The project is a pocket-sized digital walkie-talkie.",
+    "The design uses two NXP FRDM-MCXA153 development boards.",
+    "Each unit uses an electret microphone with MAX4466 preamp.",
+    "Audio is digitized through the MCU ADC.",
+    "Wireless transfer uses nRF24L01+ PA/LNA modules.",
+    "Operation is half-duplex and push-to-talk controlled.",
+    "Audio reconstruction uses PWM, passive RC low-pass filtering, coupling capacitor, PAM8403 amplifier, and a 1 W speaker.",
+    "A 0.96 inch I2C OLED displays status.",
+    "Battery power is proposed using an 18650 cell with charging/protection and regulated rails.",
+    "The brief identifies PWM audio reconstruction quality as a major risk.",
+    "The brief recommends staged testing: output chain, input chain, local loopback, then RF link."
+  ],
+  "assumptions": [
+    {
+      "id": "A-001",
+      "assumption": "The project should proceed as a two-endpoint half-duplex walkie-talkie for the recommended summer school version.",
+      "reason": "The source brief explicitly describes two FRDM-MCXA153 units and a paired radio link.",
+      "requires_human_approval": true
+    },
+    {
+      "id": "A-002",
+      "assumption": "Live low-rate voice is the target behavior, with fallback to local loopback or short voice snippets if timing or RF issues prevent live streaming.",
+      "reason": "The brief targets live voice, but staged fallback protects student feasibility.",
+      "requires_human_approval": true
+    },
+    {
+      "id": "A-003",
+      "assumption": "The named external modules are acceptable if their electrical ratings are verified against the FRDM-MCXA153 board and MCU limits.",
+      "reason": "The prompt allows realistic external modules but requires voltage and power risks to be explicit.",
+      "requires_human_approval": true
+    },
+    {
+      "id": "A-004",
+      "assumption": "The proposed 18650 power architecture is treated as a prototype design requiring review, not as an already approved student-safe power subsystem.",
+      "reason": "Li-ion charging, boost conversion, regulator thermal behavior, and direct board power injection have safety implications.",
+      "requires_human_approval": true
+    },
+    {
+      "id": "A-005",
+      "assumption": "Exact sample rate, PWM carrier, filter values, packet mode, and DMA use are design targets from the brief and must be confirmed during requirements and implementation.",
+      "reason": "The Agent 0 prompt prohibits inventing exact SDK APIs and asks not to hide assumptions.",
+      "requires_human_approval": true
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-001",
+      "question": "What minimum speech intelligibility, latency, and range are required for the final demo?",
+      "why_it_matters": "These targets determine sample rate, buffer size, radio settings, and whether live voice is feasible."
+    },
+    {
+      "id": "Q-002",
+      "question": "Will students have access to an oscilloscope or logic analyzer?",
+      "why_it_matters": "PWM filter validation and timing debug are much harder by ear and serial logs alone."
+    },
+    {
+      "id": "Q-003",
+      "question": "Are the exact MAX4466, PAM8403, OLED, TP4056, MT3608, regulator, and nRF24L01+ modules already selected and available?",
+      "why_it_matters": "Breakout-board variants differ in voltage range, pull-ups, current draw, and wiring needs."
+    },
+    {
+      "id": "Q-004",
+      "question": "Is battery operation required for grading, or can the first assessed version use bench or USB power?",
+      "why_it_matters": "Battery operation adds safety, power, thermal, and enclosure requirements."
+    },
+    {
+      "id": "Q-005",
+      "question": "How should Agent 1 phrase requirements for no-ack radio mode versus reliability and packet loss?",
+      "why_it_matters": "No-ack mode can bound latency but accepts audible dropouts."
+    },
+    {
+      "id": "Q-006",
+      "question": "What exact board power-entry method is approved for the FRDM-MCXA153?",
+      "why_it_matters": "The brief proposes direct 3.3 V powering, which must match board documentation and avoid regulator conflicts."
+    }
+  ],
+  "risks": {
+    "technical": [
+      "PWM-to-audio reconstruction may produce audible carrier leakage, distortion, DC offset, or weak output if filtering is poor.",
+      "ADC sampling and PWM playback jitter can reduce voice quality.",
+      "SPI radio, display updates, and debug logging may interfere with timing if not scheduled carefully.",
+      "nRF24L01+ packet loss in no-ack mode will produce audible glitches.",
+      "The selected OLED driver may consume RAM or block timing-critical work if used heavily."
+    ],
+    "safety": [
+      "Li-ion battery charging and protection must be reviewed before student use.",
+      "Exposed battery wiring or enclosure mistakes can create short-circuit risk.",
+      "Speaker volume should be limited, especially during test tones.",
+      "Students should not touch or modify power circuitry while powered."
+    ],
+    "voltage_power": [
+      "Some modules may use 5 V power or 5 V pull-ups and must be checked before connection to 3.3 V MCU pins.",
+      "PAM8403 current spikes and switching noise can contaminate the audio path.",
+      "nRF24L01+ PA/LNA current peaks require local bulk capacitance and a capable 3.3 V rail.",
+      "Direct 3.3 V powering of the FRDM board must be validated against board documentation.",
+      "Regulator thermal limits and boost converter efficiency must be checked under peak load."
+    ],
+    "timing": [
+      "Audio sampling, playback, and RF handling need bounded timing.",
+      "Serial logging can disturb timing if too verbose.",
+      "Display refreshes should be scheduled away from tight audio loops.",
+      "DMA use may help but must be confirmed for the selected peripherals and SDK setup."
+    ],
+    "memory": [
+      "Audio buffers, RF payload buffers, display buffers, stack, and diagnostics compete for limited RAM.",
+      "Long recordings are out of scope unless external memory is added.",
+      "Compression or advanced diagnostics may exceed memory budget."
+    ],
+    "privacy_security": [
+      "Voice may contain personal information and should not be stored or transmitted outside the intended demo.",
+      "Unencrypted nRF24 traffic may be observable by nearby compatible devices.",
+      "Demo scripts should avoid sensitive speech."
+    ],
+    "advanced_feature_risks": [
+      "Companding, compression, or adaptive buffering can distract from the core working demo.",
+      "Active filters add analog design burden.",
+      "Battery UI features may create false confidence if not calibrated.",
+      "Enclosure work can make debugging harder if started too early."
+    ]
+  },
+  "human_approval_required": [
+    "Approve the recommended scope as two FRDM-MCXA153 units with live half-duplex low-rate voice.",
+    "Approve fallback criteria for local loopback or short snippets if live RF audio is not stable.",
+    "Approve all external modules and verify their voltage, current, pull-ups, and signal-level compatibility.",
+    "Approve the Li-ion battery, charger/protection, boost converter, regulator, and power-entry approach.",
+    "Approve whether the nRF24L01+ no-ack mode and audible dropout behavior are acceptable.",
+    "Approve the final demo safety rules for battery handling, speaker volume, and exposed wiring."
+  ],
+  "handoff_to_requirements_agent": {
+    "ready_for_requirements_engineering": true,
+    "recommended_scope_for_requirements": "recommended",
+    "readiness_status": "ready_with_assumptions",
+    "readiness_notes": "Agent 1 can write requirements for a staged two-unit FRDM-MCXA153 digital walkie-talkie. Requirements should preserve the core local-audio milestone, the recommended live half-duplex RF voice milestone, and the advanced diagnostics/power/enclosure extensions while keeping power and module compatibility as explicit approval gates.",
+    "critical_missing_information": [
+      "Exact accepted audio quality, latency, and range targets",
+      "Confirmed module variants and electrical ratings",
+      "Approved FRDM-MCXA153 power-entry method",
+      "Available lab equipment for audio and timing validation",
+      "Final decision on battery-powered grading versus bench-powered development"
+    ],
+    "recommended_next_agent": "Requirements Engineering Assistant Agent"
+  }
+}

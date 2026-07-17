@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Requirements Report - FRDM-MCXA153 Digital Walkie-Talkie</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5e6a77;
+      --line: #d9e0ea;
+      --soft: #f6f8fb;
+      --head: #eef4f7;
+      --accent: #0f766e;
+      --blue: #1d4ed8;
+      --warn: #b45309;
+      --risk: #b91c1c;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.48;
+    }
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 30px 0 56px;
+    }
+    header {
+      border-bottom: 4px solid var(--accent);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.2;
+    }
+    h1 { font-size: 2rem; max-width: 940px; }
+    h2 { font-size: 1.35rem; margin-bottom: 12px; padding-top: 10px; }
+    h3 { font-size: 1.02rem; margin-bottom: 8px; color: var(--blue); }
+    p { margin: 0 0 10px; }
+    section { margin: 24px 0; }
+    ul, ol { margin: 8px 0 0 22px; padding: 0; }
+    li { margin: 4px 0; }
+    a { color: var(--blue); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 9px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: var(--head);
+      font-weight: 700;
+    }
+    code {
+      font-family: Consolas, Monaco, monospace;
+      background: #f0f3f6;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .summary {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      padding: 15px;
+      margin-top: 15px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      border: 1px solid #b8d8d4;
+      background: #eef8f6;
+      color: #07594f;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge.ok { border-color: #9bd0aa; background: #effaf2; color: var(--ok); }
+    .badge.warn { border-color: #e6bc77; background: #fff8eb; color: var(--warn); }
+    .badge.risk { border-color: #e9a6a6; background: #fff1f1; color: var(--risk); }
+    .toc {
+      columns: 2;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 14px 18px;
+    }
+    .toc a { text-decoration: none; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 13px;
+      background: #fff;
+    }
+    .compact td:first-child {
+      width: 28%;
+      font-weight: 700;
+    }
+    .checklist label {
+      display: block;
+      margin: 5px 0;
+    }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.88rem; }
+    .status {
+      border-left: 5px solid var(--warn);
+      background: #fff8eb;
+      padding: 14px 16px;
+    }
+    @media (max-width: 900px) {
+      main { width: min(100% - 22px, 1180px); padding-top: 20px; }
+      .grid { grid-template-columns: 1fr; }
+      .toc { columns: 1; }
+      h1 { font-size: 1.55rem; }
+      table { font-size: 0.84rem; }
+    }
+    @media print {
+      main { width: 100%; padding: 0; }
+      section, .panel, .summary, .status { break-inside: avoid; }
+      .toc { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="muted small">Generated from <code>.agents/data/project_scoping_brief.json</code> for human review.</p>
+    <h1>Requirements and Specification Package: FRDM-MCXA153 Digital Walkie-Talkie</h1>
+    <div class="badges">
+      <span class="badge ok">READY FOR HUMAN REVIEW</span>
+      <span class="badge">Target board: NXP FRDM-MCXA153</span>
+      <span class="badge">MCU: NXP MCXA153</span>
+      <span class="badge warn">Draft requirements</span>
+    </div>
+    <div class="summary">
+      <p>This report converts the Agent 0 scoping brief into draft requirements, tests, traceability, risks, and review gates for a staged embedded summer school project.</p>
+      <p>The selected scope is the recommended summer school version: two FRDM-MCXA153 units implementing half-duplex low-rate voice with a core local-audio milestone and optional advanced diagnostics.</p>
+    </div>
+  </header>
+
+  <nav aria-label="Table of contents">
+    <h2>Contents</h2>
+    <ol class="toc">
+      <li><a href="#interpretation">Input Interpretation and Selected Scope</a></li>
+      <li><a href="#tiers">Feature Tiers</a></li>
+      <li><a href="#scenarios">Scenarios and User Stories</a></li>
+      <li><a href="#functional">Functional Requirements</a></li>
+      <li><a href="#nonfunctional">Non-Functional Requirements</a></li>
+      <li><a href="#hardware">Hardware Block Diagram Description</a></li>
+      <li><a href="#pins">Pin Allocation Draft</a></li>
+      <li><a href="#firmware">Firmware Architecture</a></li>
+      <li><a href="#tests">Test Cases and Acceptance Criteria</a></li>
+      <li><a href="#traceability">Traceability Matrix</a></li>
+      <li><a href="#risks">Assumptions and Risk Register</a></li>
+      <li><a href="#checklist">Human Review Checklist</a></li>
+      <li><a href="#status">Final Status</a></li>
+    </ol>
+  </nav>
+
+  <section id="interpretation">
+    <h2>1. Input Interpretation and Selected Scope</h2>
+    <table class="compact">
+      <tr><td>Project name</td><td>FRDM-MCXA153 Digital Walkie-Talkie</td></tr>
+      <tr><td>Project purpose</td><td>Build a demonstrable push-to-talk voice communicator that teaches real-time audio sampling, buffering, SPI radio communication, PWM audio reconstruction, power design, and staged validation.</td></tr>
+      <tr><td>Target board</td><td>NXP FRDM-MCXA153 with NXP MCXA153 MCU. This is mandatory.</td></tr>
+      <tr><td>Intended user</td><td>Third-year Computer Science student.</td></tr>
+      <tr><td>Operating environment</td><td>Indoor lab, classroom, or short-range demonstration environment with supervised prototype testing.</td></tr>
+      <tr><td>Available levels</td><td>Core local-audio trainer, recommended two-unit walkie-talkie, advanced diagnostic and portable extensions.</td></tr>
+      <tr><td>Selected scope</td><td>Recommended summer school version, with a required core milestone and optional advanced features.</td></tr>
+      <tr><td>Readiness status</td><td>Ready with assumptions.</td></tr>
+      <tr><td>Critical missing information</td><td>Accepted audio quality, latency, and range; confirmed module variants; approved FRDM-MCXA153 power-entry method; available lab equipment; battery-powered grading decision.</td></tr>
+    </table>
+    <h3>Facts from User and Agent 0</h3>
+    <ul>
+      <li>The project must use the NXP FRDM-MCXA153 board and NXP MCXA153 MCU.</li>
+      <li>The project is a pocket-sized digital walkie-talkie using two FRDM-MCXA153 development boards.</li>
+      <li>Each unit uses a MAX4466 electret microphone preamp, ADC audio input, nRF24L01+ PA/LNA radio, PWM audio reconstruction, PAM8403 amplifier, 1 W speaker, PTT button, and OLED status display.</li>
+      <li>Battery power is proposed using an 18650 cell with charging/protection and regulated rails.</li>
+      <li>PWM audio reconstruction quality, power noise, RF current peaks, and memory budget are known risks.</li>
+    </ul>
+    <h3>Agent 0 Assumptions</h3>
+    <ul>
+      <li>A-001: Recommended scope is a two-endpoint half-duplex walkie-talkie.</li>
+      <li>A-002: Live low-rate voice is targeted, with fallback to local loopback or short snippets.</li>
+      <li>A-003: External modules are acceptable only after electrical verification.</li>
+      <li>A-004: The 18650 power architecture needs review before it is considered student-safe.</li>
+      <li>A-005: Sample rate, PWM carrier, filter values, packet mode, and DMA use are targets that must be confirmed later.</li>
+    </ul>
+    <h3>Agent 1 Additional Assumptions</h3>
+    <ul>
+      <li>AI assumption: The first human-reviewed implementation plan should require the core local-audio milestone before RF integration.</li>
+      <li>AI assumption: Numeric timing and quality targets remain provisional until instructors approve them.</li>
+      <li>AI assumption: The recommended version may be accepted with intelligible lab-range speech rather than consumer-quality audio.</li>
+    </ul>
+    <h3>Human Approvals Needed</h3>
+    <ul>
+      <li>Approve selected feature tier and fallback scope.</li>
+      <li>Approve external modules, voltage levels, current budget, board power-entry method, and battery handling rules.</li>
+      <li>Approve whether nRF24L01+ no-ack behavior and audible dropouts are acceptable.</li>
+      <li>Approve that implementation may begin only after pinout, datasheets, and safety checks are complete.</li>
+    </ul>
+  </section>
+
+  <section id="tiers">
+    <h2>2. Feature Tiers</h2>
+    <table>
+      <thead>
+        <tr><th>Tier</th><th>Features</th><th>Extra Components</th><th>Main Risks</th><th>Student Suitability</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Core student prototype</td>
+          <td>PTT state machine, microphone ADC capture, small circular buffer, PWM playback, passive filter, amplifier, local loopback, LEDs/OLED/serial status.</td>
+          <td>FRDM-MCXA153, MAX4466, PTT button, RC filter, coupling capacitor, PAM8403, speaker, optional LEDs/OLED.</td>
+          <td>Audio clipping, PWM noise, timing jitter, unsafe speaker drive if amplifier is omitted.</td>
+          <td>Suitable with staged labs and provided component guidance.</td>
+        </tr>
+        <tr>
+          <td>Recommended summer school</td>
+          <td>Two symmetric endpoints, half-duplex PTT protocol, nRF24L01+ packet exchange, OLED status, RF/audio diagnostics, power decoupling checks.</td>
+          <td>Two full hardware sets plus nRF24L01+ PA/LNA modules and portable power components if approved.</td>
+          <td>Packet loss, RF current peaks, rail noise, RAM pressure, display/log timing interference.</td>
+          <td>Suitable with simplification and a required local loopback milestone.</td>
+        </tr>
+        <tr>
+          <td>Advanced extension</td>
+          <td>Battery monitoring, jitter buffer tuning, dropout concealment, companding experiment, PC-side diagnostics, enclosure/acoustic study, optional active filter.</td>
+          <td>Voltage divider, enclosure materials, optional active filter parts, optional measurement equipment, optional PC logging script.</td>
+          <td>Scope creep, analog design burden, false battery estimates, harder debugging after enclosure.</td>
+          <td>Optional for teams that finish recommended behavior early.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="scenarios">
+    <h2>3. Scenarios and User Stories</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Scenario</th><th>User Story</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>SC-001 / US-001</td><td>Startup and setup</td><td>As a student developer, I need the unit to initialize visible status and core peripherals, so that I can tell whether the prototype is ready for testing.</td></tr>
+        <tr><td>SC-002 / US-002</td><td>Normal operation</td><td>As a walkie-talkie user, I need the device to enter transmit mode while I hold PTT, so that I can speak to the paired unit.</td></tr>
+        <tr><td>SC-003 / US-003</td><td>User interaction</td><td>As a walkie-talkie user, I need clear transmit, receive, idle, and error indications, so that I know what the unit is doing.</td></tr>
+        <tr><td>SC-004 / US-004</td><td>Sensor/input processing</td><td>As a student developer, I need microphone samples to be captured into a bounded buffer, so that audio can be inspected, looped back, or transmitted.</td></tr>
+        <tr><td>SC-005 / US-005</td><td>Actuator/output behavior</td><td>As a listener, I need received or loopback audio to be converted to speaker output through the amplifier path, so that speech can be heard.</td></tr>
+        <tr><td>SC-006 / US-006</td><td>Communication and logging</td><td>As a student developer, I need radio packet counters and buffer diagnostics, so that I can distinguish audio problems from RF problems.</td></tr>
+        <tr><td>SC-007 / US-007</td><td>Advanced behavior</td><td>As an advanced student team, I need optional battery and packet-loss diagnostics, so that the prototype can be evaluated more deeply.</td></tr>
+        <tr><td>SC-008 / US-008</td><td>Error and fault handling</td><td>As an instructor, I need the system to expose error states and avoid unsafe outputs, so that students can debug without damaging hardware.</td></tr>
+        <tr><td>SC-009 / US-009</td><td>Debugging and maintenance</td><td>As a student developer, I need staged test modes, so that each subsystem can be validated before full integration.</td></tr>
+        <tr><td>SC-010 / US-010</td><td>Safety and reliability</td><td>As a lab instructor, I need power, voltage, current, privacy, and battery constraints reviewed, so that implementation starts only after major hazards are controlled.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="functional">
+    <h2>4. Functional Requirements</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Tier</th><th>Requirement</th><th>Source</th><th>Story</th><th>Component</th><th>Priority</th><th>Verification</th><th>Acceptance Criterion</th><th>Quality Check</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>FR-001</td><td>Core</td><td>The system shall use the NXP FRDM-MCXA153 board as the main controller platform.</td><td>User fact</td><td>US-010</td><td>Main board</td><td>Must</td><td>Inspection</td><td>Hardware review shows FRDM-MCXA153 is the only main controller in each endpoint.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-002</td><td>Core</td><td>On startup, the system shall initialize the PTT input, audio input path, audio output path, status output, debug interface, and internal state machine.</td><td>Derived</td><td>US-001</td><td>Firmware/platform</td><td>Must</td><td>Demonstration</td><td>Startup status is observable and no TX or speaker output is active before initialization completes.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-003</td><td>Core</td><td>When the PTT button state changes, the system shall debounce the input before changing operating state.</td><td>Derived</td><td>US-002</td><td>PTT button</td><td>Must</td><td>Test</td><td>Repeated button bounce does not cause more than one state transition per intentional press or release during test observation.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-004</td><td>Core</td><td>When local capture mode is active, the system shall sample the MAX4466 microphone signal through an ADC-capable input into a bounded audio buffer.</td><td>User fact</td><td>US-004</td><td>MAX4466, ADC, buffer</td><td>Must</td><td>Test</td><td>Debug evidence shows changing sample values when speech or a test tone is applied, with no buffer write outside the allocated buffer.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-005</td><td>Core</td><td>When output test mode is active, the system shall drive a PWM-capable output with audio sample values for the filter and amplifier path.</td><td>User fact</td><td>US-005</td><td>PWM, RC filter, amplifier</td><td>Must</td><td>Test</td><td>Oscilloscope or audio evidence shows a PWM signal at the output test point and audible output after the amplifier path.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-006</td><td>Core</td><td>The system shall support a local loopback mode that routes captured microphone samples to the PWM output path without using the radio link.</td><td>Agent 0 assumption</td><td>US-009</td><td>ADC, buffer, PWM</td><td>Must</td><td>Demonstration</td><td>Speech or a tone applied to the microphone path is heard through the speaker path during loopback mode.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-007</td><td>Core</td><td>The system shall provide visible or serial status for idle, capture, playback, loopback, and error states.</td><td>Derived</td><td>US-003</td><td>LED/OLED/serial</td><td>Must</td><td>Demonstration</td><td>Each listed state produces a documented status indication during testing.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-008</td><td>Recommended</td><td>Each endpoint shall include microphone input, speaker output, PTT input, status display or indicators, and an nRF24L01+ PA/LNA radio module.</td><td>User fact</td><td>US-002</td><td>Full endpoint hardware</td><td>Must</td><td>Inspection</td><td>Both endpoints pass the same hardware checklist before two-unit testing.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-009</td><td>Recommended</td><td>When PTT is held on one endpoint, that endpoint shall enter transmit mode and the paired endpoint shall remain in receive mode unless its own error state prevents reception.</td><td>Derived</td><td>US-002</td><td>State machine, radio</td><td>Must</td><td>Demonstration</td><td>OLED, LED, or serial evidence shows TX on one endpoint and RX on the other while PTT is held.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-010</td><td>Recommended</td><td>While in transmit mode, the system shall packetize captured audio samples for transfer over the nRF24L01+ SPI radio interface.</td><td>User fact</td><td>US-006</td><td>Radio driver, packetizer</td><td>Must</td><td>Test</td><td>Packet counters increase while PTT is held and sample payloads are observed at the receiver or diagnostic interface.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-011</td><td>Recommended</td><td>While in receive mode, the system shall place received audio payloads into a receive buffer and feed them to the PWM playback path.</td><td>Derived</td><td>US-005</td><td>Radio, buffer, PWM</td><td>Must</td><td>Demonstration</td><td>Received packets produce audible output or a documented diagnostic audio signal on the paired endpoint.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-012</td><td>Recommended</td><td>The system shall count transmitted packets, received packets, dropped or missing packets, and buffer underrun events.</td><td>Derived</td><td>US-006</td><td>Diagnostics</td><td>Must</td><td>Test</td><td>Diagnostic output changes counters during normal transfer and during an induced radio interruption.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-013</td><td>Recommended</td><td>The system shall show idle, transmit, receive, link/test, battery-if-implemented, and error state on the OLED or equivalent status output.</td><td>User fact</td><td>US-003</td><td>OLED/status</td><td>Should</td><td>Demonstration</td><td>Human reviewer can identify the current state without reading source code.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-014</td><td>Recommended</td><td>If the receive buffer underruns or radio packets are missing, the system shall indicate the event through diagnostics without blocking the main state machine.</td><td>Derived</td><td>US-008</td><td>Error handling</td><td>Must</td><td>Test</td><td>Induced packet loss increments diagnostics and the unit continues responding to PTT and status updates.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-015</td><td>Recommended</td><td>The system shall include staged test modes or documented build steps for output-only, input-only, local loopback, radio packet, and full voice-link validation.</td><td>User fact</td><td>US-009</td><td>Test firmware/docs</td><td>Must</td><td>Inspection</td><td>Test menu, compile-time mode, or documented procedure exists for all five validation stages.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-016</td><td>Core</td><td>If an unsafe or unverified power condition is identified, the system shall not be operated from the battery power path until human review is complete.</td><td>Agent 0 assumption</td><td>US-010</td><td>Power subsystem</td><td>Must</td><td>Inspection</td><td>Review checklist marks battery power approved before battery-powered operation is attempted.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-017</td><td>Advanced</td><td>The system should measure battery voltage through a verified divider and report an approximate battery state on the status output.</td><td>Agent 0 assumption</td><td>US-007</td><td>Battery monitor</td><td>Should</td><td>Test</td><td>Measured ADC-derived value tracks a known safe input voltage within instructor-approved tolerance.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-018</td><td>Advanced</td><td>The system could implement packet-loss concealment, adaptive buffering, or simple companding after the recommended voice link works.</td><td>Agent 0 assumption</td><td>US-007</td><td>Audio processing</td><td>Could</td><td>Demonstration</td><td>Before-and-after logs or audio demonstrations show the feature effect without breaking baseline voice transfer.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+        <tr><td>FR-019</td><td>Advanced</td><td>The system could export diagnostic logs to a PC-side visualization workflow for packet timing, audio levels, and buffer status.</td><td>Agent 0 assumption</td><td>US-007</td><td>Debug/logging</td><td>Could</td><td>Demonstration</td><td>A saved log or screenshot shows at least one plotted diagnostic signal.</td><td>Atomic, clear, verifiable, traceable</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="nonfunctional">
+    <h2>5. Non-Functional Requirements</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Tier</th><th>Category</th><th>Requirement</th><th>Threshold or Metric</th><th>Source</th><th>Verification</th><th>Risk if Not Satisfied</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>NFR-001</td><td>Core</td><td>Power</td><td>All external components connected to the FRDM-MCXA153 shall be electrically compatible with the board logic level and current limits, or shall use appropriate interface circuitry.</td><td>No unverified signal may exceed FRDM-MCXA153 I/O limits.</td><td>User fact</td><td>Inspection and measurement</td><td>MCU or module damage.</td></tr>
+        <tr><td>NFR-002</td><td>Core</td><td>Safety</td><td>The speaker shall not be driven directly from an MCU pin.</td><td>Speaker output path must include an external amplifier or approved audio interface.</td><td>User fact</td><td>Inspection</td><td>MCU pin overcurrent or hardware damage.</td></tr>
+        <tr><td>NFR-003</td><td>Core</td><td>Timing</td><td>Audio capture and playback timing shall be generated from hardware-timed mechanisms or an instructor-approved equivalent.</td><td>AI assumption: jitter must be low enough that speech or test tone is intelligible during loopback.</td><td>AI assumption</td><td>Oscilloscope/log analysis and demo</td><td>Distorted or unstable audio.</td></tr>
+        <tr><td>NFR-004</td><td>Core</td><td>Memory</td><td>Audio buffers shall be bounded and sized with documented RAM headroom for stack, RF buffers, display buffers, and diagnostics.</td><td>Unresolved threshold: final RAM headroom to be approved after linker map review.</td><td>Unresolved</td><td>Analysis</td><td>Stack overflow, crashes, corrupted audio.</td></tr>
+        <tr><td>NFR-005</td><td>Recommended</td><td>Reliability</td><td>Radio packet loss shall be visible through diagnostics.</td><td>At least transmitted, received, missing/drop, and underrun counters shall be observable.</td><td>Derived</td><td>Test</td><td>Teams cannot diagnose RF versus audio failures.</td></tr>
+        <tr><td>NFR-006</td><td>Recommended</td><td>Power</td><td>The nRF24L01+ PA/LNA and amplifier rails shall include local decoupling and current-budget review before full-power tests.</td><td>Component datasheet and module-specific decoupling checklist completed.</td><td>Agent 0 assumption</td><td>Inspection and measurement</td><td>Brownouts, noise, unstable radio transfer.</td></tr>
+        <tr><td>NFR-007</td><td>Recommended</td><td>Usability</td><td>The current state shall be visible without attaching a debugger.</td><td>Idle, TX, RX, and error states visible using OLED, LEDs, or serial terminal.</td><td>Derived</td><td>Demonstration</td><td>Harder human review and debugging.</td></tr>
+        <tr><td>NFR-008</td><td>Recommended</td><td>Privacy-security</td><td>Demo speech shall not include sensitive personal information, and any storage or transmission behavior shall be documented.</td><td>No sensitive speech in approved demo script.</td><td>Agent 0 assumption</td><td>Inspection</td><td>Unintended sharing of voice data.</td></tr>
+        <tr><td>NFR-009</td><td>Recommended</td><td>Maintainability</td><td>The firmware shall keep exact pin selections and hardware configuration documented separately from application behavior.</td><td>One pin allocation table or config document exists before wiring freeze.</td><td>Derived</td><td>Inspection</td><td>Wiring confusion and hard-to-review changes.</td></tr>
+        <tr><td>NFR-010</td><td>Advanced</td><td>Safety</td><td>Battery-powered operation shall require instructor approval of cell protection, charger module, regulator heat, current budget, and enclosure layout.</td><td>Review checklist completed before battery demo.</td><td>Agent 0 assumption</td><td>Inspection</td><td>Battery, heat, or short-circuit hazard.</td></tr>
+        <tr><td>NFR-011</td><td>Advanced</td><td>Timing</td><td>Display and debug output shall be rate-limited so audio and radio timing are not visibly degraded.</td><td>AI assumption: no audible dropout caused solely by display/log updates during reviewer test.</td><td>AI assumption</td><td>Demonstration</td><td>UI/logging breaks audio behavior.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="hardware">
+    <h2>6. Hardware Block Diagram Description</h2>
+    <p><strong>Main controller:</strong> Each endpoint uses one NXP FRDM-MCXA153 board with the NXP MCXA153 MCU. It owns the state machine, audio sampling, PWM duty updates, SPI radio control, OLED status updates, and debug output.</p>
+    <p><strong>Core components:</strong> PTT button to a GPIO-capable input; MAX4466 microphone preamp to an ADC-capable input; PWM-capable output to passive RC low-pass filter and coupling capacitor; PAM8403 amplifier and 1 W speaker; status LEDs or serial debug.</p>
+    <p><strong>Recommended components:</strong> nRF24L01+ PA/LNA radio over SPI-capable pins with generic GPIO control lines, 0.96 inch I2C OLED, two symmetric endpoints, and reviewed portable power path if battery operation is used.</p>
+    <p><strong>Advanced optional components:</strong> Battery voltage divider to ADC, active filter stage if measurements justify it, additional mode controls, enclosure/acoustic damping, and PC logging/visualization.</p>
+    <p><strong>Power flow:</strong> Early development should use supervised bench or USB-compatible power where appropriate. The proposed portable flow is 18650 cell to protected charging module, boost converter to 5 V for the amplifier branch, and regulated 3.3 V for FRDM-MCXA153 logic, radio, microphone preamp, and OLED after board documentation review.</p>
+    <p><strong>Data and control flow:</strong> PTT controls TX/RX state. Microphone analog audio flows to ADC samples, then to a circular buffer. In core mode, samples flow to PWM playback locally. In recommended mode, samples are packetized for radio transfer, received by the paired unit, buffered, then sent to PWM playback.</p>
+    <p><strong>Compatibility concerns:</strong> Exact pins are not assigned. Every module needs voltage, pull-up, current, and signal-level verification. I2C pull-ups must not pull MCU pins above allowed logic levels. Radio and amplifier current peaks require local bulk and ceramic decoupling. Datasheet checks are required for the FRDM-MCXA153 power entry, MCU I/O limits, ADC range, PWM capability, SPI/I2C routing, and module ratings.</p>
+  </section>
+
+  <section id="pins">
+    <h2>7. Pin Allocation Draft</h2>
+    <table>
+      <thead>
+        <tr><th>Component</th><th>Tier</th><th>Signal</th><th>Required MCU Capability</th><th>Suggested Pin</th><th>Voltage Level</th><th>Direction</th><th>Interface</th><th>Verification Needed</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>PTT button</td><td>Core</td><td>PTT state</td><td>GPIO input with pull-up or pull-down option</td><td>Generic FRDM-MCXA153 capability only - exact pin requires board pinout and datasheet verification.</td><td>3.3 V logic assumed</td><td>Input</td><td>GPIO</td><td>Pin mux, debounce circuit, pull configuration.</td></tr>
+        <tr><td>MAX4466</td><td>Core</td><td>Microphone analog output</td><td>ADC-capable input</td><td>Generic FRDM-MCXA153 capability only - exact pin requires board pinout and datasheet verification.</td><td>ADC-safe analog range required</td><td>Input</td><td>ADC</td><td>ADC range, bias, gain, filtering, module supply.</td></tr>
+        <tr><td>PWM filter</td><td>Core</td><td>PWM audio</td><td>PWM-capable timer output</td><td>Generic FRDM-MCXA153 capability only - exact pin requires board pinout and datasheet verification.</td><td>3.3 V logic/PWM assumed</td><td>Output</td><td>PWM</td><td>Timer channel, output routing, filter loading.</td></tr>
+        <tr><td>Status LED</td><td>Core</td><td>Status indicator</td><td>GPIO output</td><td>Generic FRDM-MCXA153 capability only - exact pin requires board pinout and datasheet verification.</td><td>3.3 V logic assumed</td><td>Output</td><td>GPIO</td><td>Current limit and resistor value.</td></tr>
+        <tr><td>nRF24L01+ PA/LNA</td><td>Recommended</td><td>SCK, MOSI, MISO, chip select, control/interrupt lines</td><td>SPI-capable pins plus GPIO-capable pins</td><td>Generic FRDM-MCXA153 capability only - exact pin requires board pinout and datasheet verification.</td><td>3.3 V logic required</td><td>Bidirectional</td><td>SPI + GPIO</td><td>Radio module logic level, decoupling, IRQ/control requirements.</td></tr>
+        <tr><td>OLED display</td><td>Recommended</td><td>SCL, SDA</td><td>I2C-capable pins</td><td>Generic FRDM-MCXA153 capability only - exact pin requires board pinout and datasheet verification.</td><td>3.3 V pull-ups required unless level shifted</td><td>Bidirectional</td><td>I2C</td><td>Pull-up voltage, address, bus speed, memory footprint.</td></tr>
+        <tr><td>USB/UART debug</td><td>Core</td><td>Logs and diagnostics</td><td>USB interface or UART-capable pins</td><td>Generic FRDM-MCXA153 capability only - exact pin requires board pinout and datasheet verification.</td><td>Board-defined</td><td>Bidirectional</td><td>USB/UART</td><td>Debug path selection and log rate.</td></tr>
+        <tr><td>Battery monitor</td><td>Advanced</td><td>Divided battery voltage</td><td>ADC-capable input</td><td>Generic FRDM-MCXA153 capability only - exact pin requires board pinout and datasheet verification.</td><td>ADC-safe analog range required</td><td>Input</td><td>ADC</td><td>Divider ratio, input protection, current drain.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="firmware">
+    <h2>8. Firmware Architecture</h2>
+    <p><strong>Architecture style:</strong> Interrupt-driven bare-metal superloop is the draft baseline. This fits a student prototype and keeps scheduling understandable while allowing timer, ADC, PWM, SPI, and debug events to be handled without inventing an RTOS requirement.</p>
+    <div class="grid">
+      <article class="panel">
+        <h3>Main Modules</h3>
+        <ul>
+          <li>Platform initialization and board configuration</li>
+          <li>State machine for idle, TX, RX, loopback, test, and error</li>
+          <li>PTT input and debounce</li>
+          <li>Audio capture and bounded buffers</li>
+          <li>PWM playback and underrun handling</li>
+          <li>Radio packetization and receive handling</li>
+          <li>OLED/LED/serial diagnostics</li>
+          <li>Power and safety checks where implemented</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h3>Startup and Main Flow</h3>
+        <ol>
+          <li>Initialize clocks, board support, and debug output using approved environment configuration.</li>
+          <li>Initialize GPIO, ADC, timer/PWM, SPI, I2C, buffers, and state variables.</li>
+          <li>Run self-checks for configured modules and enter idle or receive-ready state.</li>
+          <li>In the main loop, service state transitions, diagnostics, display updates, and fault handling.</li>
+          <li>Use events or interrupts for timing-sensitive capture, playback, and radio readiness where approved.</li>
+        </ol>
+      </article>
+      <article class="panel">
+        <h3>Error and Safe State</h3>
+        <ul>
+          <li>On buffer underrun, increment diagnostics and continue bounded operation.</li>
+          <li>On radio error, report the condition and keep local controls responsive.</li>
+          <li>On unapproved battery or power condition, do not operate from that path.</li>
+          <li>On unsafe audio test condition, stop or mute speaker output.</li>
+          <li>Keep debug logs rate-limited to avoid disturbing audio timing.</li>
+        </ul>
+      </article>
+    </div>
+    <p><strong>Configuration constants:</strong> Sample rate target, audio sample size, buffer length, radio payload size, debug log rate, display refresh interval, debounce time, PWM carrier target, and battery thresholds are configuration items. Numeric values are provisional until human approval and board/module verification.</p>
+  </section>
+
+  <section id="tests">
+    <h2>9. Test Cases and Acceptance Criteria</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Related Requirement</th><th>Tier</th><th>Type</th><th>Preconditions</th><th>Steps</th><th>Expected Result</th><th>Acceptance Criterion</th><th>Evidence</th><th>Pass/Fail Rule</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>TC-001</td><td>FR-001</td><td>Core</td><td>Inspection</td><td>Hardware available</td><td>Inspect both endpoints and bill of materials.</td><td>FRDM-MCXA153 is main controller.</td><td>No alternate main MCU controls the project behavior.</td><td>Photo and checklist</td><td>Pass only if both endpoints use FRDM-MCXA153.</td></tr>
+        <tr><td>TC-002</td><td>FR-002</td><td>Core</td><td>Demonstration</td><td>Firmware loaded</td><td>Power device and observe startup indications.</td><td>Startup completes and idle/ready state is shown.</td><td>No unintended TX or speaker output during initialization.</td><td>Serial log or video</td><td>Pass if expected startup state is observable.</td></tr>
+        <tr><td>TC-003</td><td>FR-003</td><td>Core</td><td>Test</td><td>PTT wired</td><td>Press/release PTT repeatedly and observe state logs.</td><td>One transition per intentional press/release.</td><td>No repeated state changes from one physical action during observation.</td><td>Serial log or video</td><td>Pass if debounce behavior is consistent.</td></tr>
+        <tr><td>TC-004</td><td>FR-004</td><td>Core</td><td>Test</td><td>MAX4466 connected and approved</td><td>Apply voice or tone and log ADC sample statistics.</td><td>Sample values change with input.</td><td>Values remain within buffer and ADC-safe range.</td><td>Serial log, measured voltage</td><td>Pass if samples respond and no overflow is observed.</td></tr>
+        <tr><td>TC-005</td><td>FR-005</td><td>Core</td><td>Test</td><td>Output chain wired with amplifier</td><td>Run output test tone or stored sample.</td><td>PWM observed and speaker produces audio.</td><td>Output passes through filter/amplifier; speaker is not MCU-driven directly.</td><td>Oscilloscope capture, video</td><td>Pass if PWM and audible output are present.</td></tr>
+        <tr><td>TC-006</td><td>FR-006</td><td>Core</td><td>Demonstration</td><td>Input and output tests passed</td><td>Enable loopback and speak near microphone.</td><td>Audio is heard through speaker path.</td><td>Loopback works without radio link.</td><td>Video, serial log</td><td>Pass if local audio path is demonstrable.</td></tr>
+        <tr><td>TC-007</td><td>FR-007</td><td>Core</td><td>Demonstration</td><td>Status output configured</td><td>Enter idle, capture, playback, loopback, and error states.</td><td>Each state has visible or serial indication.</td><td>State names or indicators match documentation.</td><td>Photo/video/log</td><td>Pass if all core states are identifiable.</td></tr>
+        <tr><td>TC-008</td><td>FR-008</td><td>Recommended</td><td>Inspection</td><td>Two endpoints assembled</td><td>Run hardware checklist on both endpoints.</td><td>Both endpoints include required modules.</td><td>Missing modules are documented or corrected before RF test.</td><td>Checklist and photos</td><td>Pass if both endpoints are symmetric enough for demo.</td></tr>
+        <tr><td>TC-009</td><td>FR-009</td><td>Recommended</td><td>Demonstration</td><td>Two endpoints powered</td><td>Hold PTT on endpoint A, then release and repeat on endpoint B.</td><td>TX/RX states switch as expected.</td><td>Only one endpoint transmits during each PTT hold.</td><td>Video or serial logs</td><td>Pass if half-duplex behavior is clear.</td></tr>
+        <tr><td>TC-010</td><td>FR-010</td><td>Recommended</td><td>Test</td><td>Radio SPI bring-up complete</td><td>Hold PTT and monitor packet counters.</td><td>TX packet count increases and receiver observes payloads.</td><td>Counters and sample payload evidence are recorded.</td><td>Serial log, logic analyzer optional</td><td>Pass if payload transfer is observed.</td></tr>
+        <tr><td>TC-011</td><td>FR-011</td><td>Recommended</td><td>Demonstration</td><td>Packet transfer working</td><td>Transmit voice or test audio from one endpoint.</td><td>Paired endpoint plays received audio or diagnostic signal.</td><td>Reviewer can hear or inspect the received output path.</td><td>Video/audio recording/log</td><td>Pass if received audio behavior is demonstrable.</td></tr>
+        <tr><td>TC-012</td><td>FR-012, FR-014</td><td>Recommended</td><td>Test</td><td>Diagnostics enabled</td><td>Run normal transfer, then briefly interrupt radio link or power one radio off under supervision.</td><td>Packet/drop/underrun counters change and system remains responsive.</td><td>No firmware lockup; diagnostics record the event.</td><td>Serial log</td><td>Pass if counters change and control remains responsive.</td></tr>
+        <tr><td>TC-013</td><td>FR-013</td><td>Recommended</td><td>Demonstration</td><td>OLED or equivalent status active</td><td>Move through idle, TX, RX, link/test, and error states.</td><td>Status is human-readable.</td><td>Reviewer can identify state without source code.</td><td>Photos/video</td><td>Pass if all states are distinguishable.</td></tr>
+        <tr><td>TC-014</td><td>FR-015</td><td>Recommended</td><td>Inspection</td><td>Test procedure available</td><td>Review test modes or documented build steps.</td><td>Five staged tests are listed.</td><td>Output-only, input-only, loopback, radio packet, and full voice-link stages exist.</td><td>Checklist result</td><td>Pass if all stages are documented.</td></tr>
+        <tr><td>TC-015</td><td>FR-016</td><td>Core</td><td>Inspection</td><td>Power plan ready</td><td>Review battery and power checklist.</td><td>Battery operation is blocked until approval.</td><td>Checklist records approval before battery operation.</td><td>Signed checklist</td><td>Pass if unapproved battery operation is not used.</td></tr>
+        <tr><td>TC-016</td><td>FR-017</td><td>Advanced</td><td>Test</td><td>Divider approved</td><td>Apply a known safe voltage and inspect reported battery value.</td><td>Reported value tracks known input.</td><td>Tolerance is instructor-approved before demo.</td><td>Measured voltage and log</td><td>Pass if reading is plausible and safe.</td></tr>
+        <tr><td>TC-017</td><td>FR-018</td><td>Advanced</td><td>Demonstration</td><td>Baseline voice link working</td><td>Enable advanced audio feature and compare logs/audio.</td><td>Feature effect is observable.</td><td>Baseline voice transfer still works.</td><td>Before/after logs or audio</td><td>Pass if enhancement does not break baseline.</td></tr>
+        <tr><td>TC-018</td><td>FR-019</td><td>Advanced</td><td>Demonstration</td><td>Diagnostics exported</td><td>Capture logs and load PC-side visualization.</td><td>At least one diagnostic signal is plotted.</td><td>Plot matches saved log content.</td><td>Saved log and screenshot</td><td>Pass if artifact is reviewable.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="traceability">
+    <h2>10. Traceability Matrix</h2>
+    <table>
+      <thead>
+        <tr><th>User Story</th><th>Requirements</th><th>Test Cases</th><th>Acceptance Criterion</th><th>Evidence</th><th>Gap</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>US-001</td><td>FR-002</td><td>TC-002</td><td>Startup reaches visible ready state.</td><td>Serial log or video</td><td>None</td></tr>
+        <tr><td>US-002</td><td>FR-003, FR-008, FR-009</td><td>TC-003, TC-008, TC-009</td><td>PTT and endpoint TX/RX behavior are demonstrated.</td><td>Checklist, video, logs</td><td>None</td></tr>
+        <tr><td>US-003</td><td>FR-007, FR-013</td><td>TC-007, TC-013</td><td>States are visible to reviewer.</td><td>Photo/video/log</td><td>None</td></tr>
+        <tr><td>US-004</td><td>FR-004</td><td>TC-004</td><td>Microphone samples respond to input.</td><td>Serial log, measured voltage</td><td>None</td></tr>
+        <tr><td>US-005</td><td>FR-005, FR-011</td><td>TC-005, TC-011</td><td>PWM output and received playback are demonstrable.</td><td>Oscilloscope, video, log</td><td>None</td></tr>
+        <tr><td>US-006</td><td>FR-010, FR-012, FR-014</td><td>TC-010, TC-012</td><td>Packet transfer and error counters are observed.</td><td>Serial log, optional logic analyzer</td><td>None</td></tr>
+        <tr><td>US-007</td><td>FR-017, FR-018, FR-019</td><td>TC-016, TC-017, TC-018</td><td>Optional advanced features produce reviewable evidence.</td><td>Logs, plots, screenshots</td><td>Advanced items optional</td></tr>
+        <tr><td>US-008</td><td>FR-014, FR-016</td><td>TC-012, TC-015</td><td>Faults are reported and unsafe power use is blocked.</td><td>Logs and checklist</td><td>None</td></tr>
+        <tr><td>US-009</td><td>FR-006, FR-015</td><td>TC-006, TC-014</td><td>Loopback and staged tests exist.</td><td>Video and checklist</td><td>None</td></tr>
+        <tr><td>US-010</td><td>FR-001, FR-016</td><td>TC-001, TC-015</td><td>Mandatory board and safety gates verified.</td><td>Photos and checklist</td><td>None</td></tr>
+      </tbody>
+    </table>
+    <p class="muted small">All Must functional requirements FR-001 through FR-012 and FR-014 through FR-016 have at least one linked test case.</p>
+  </section>
+
+  <section id="risks">
+    <h2>11. Assumptions and Risk Register</h2>
+    <h3>Facts, Assumptions, and Open Questions</h3>
+    <table>
+      <thead><tr><th>Type</th><th>Items</th></tr></thead>
+      <tbody>
+        <tr><td>Facts from user</td><td>FRDM-MCXA153 board, two-unit walkie-talkie, MAX4466, ADC, nRF24L01+ PA/LNA, half-duplex PTT, PWM/filter/PAM8403/speaker output, OLED status, proposed 18650 power.</td></tr>
+        <tr><td>Agent 0 assumptions</td><td>Two-endpoint recommended version, live voice with fallback, module verification required, 18650 architecture requires review, exact audio/radio implementation values are provisional.</td></tr>
+        <tr><td>Agent 1 assumptions</td><td>Core local-audio milestone is required before RF integration; numeric targets are provisional; intelligible lab speech is acceptable until stricter targets are approved.</td></tr>
+        <tr><td>Open questions</td><td>Minimum range, latency, and intelligibility; available measurement equipment; exact module variants; battery grading requirement; no-ack dropout acceptance; approved board power entry.</td></tr>
+      </tbody>
+    </table>
+    <h3>Risk Register</h3>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Category</th><th>Tier</th><th>Severity</th><th>Impact</th><th>Mitigation</th><th>Human Approval</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>R-001</td><td>Technical</td><td>Core</td><td>High</td><td>PWM audio may be noisy, distorted, or weak.</td><td>Validate output chain first; measure filter behavior; keep active filter optional.</td><td>Yes</td></tr>
+        <tr><td>R-002</td><td>Timing</td><td>Core/Recommended</td><td>High</td><td>Jitter can distort capture or playback.</td><td>Use hardware-timed mechanisms or approved equivalent; rate-limit display/logging.</td><td>Yes</td></tr>
+        <tr><td>R-003</td><td>Voltage/Power</td><td>Recommended</td><td>High</td><td>5 V assumptions or RF current peaks can damage hardware or cause resets.</td><td>Verify module levels; add decoupling; complete current budget.</td><td>Yes</td></tr>
+        <tr><td>R-004</td><td>Safety</td><td>Recommended/Advanced</td><td>High</td><td>Li-ion misuse can create heat, short, or charging hazards.</td><td>Require protected cell, approved charger, supervised testing, and enclosure review.</td><td>Yes</td></tr>
+        <tr><td>R-005</td><td>Memory</td><td>Recommended</td><td>Medium</td><td>Buffers, display, and stack may exceed RAM budget.</td><td>Keep buffers short; review linker map; disable advanced features if needed.</td><td>No</td></tr>
+        <tr><td>R-006</td><td>Reliability</td><td>Recommended</td><td>Medium</td><td>No-ack radio mode can produce audible dropouts.</td><td>Expose packet-loss counters; approve dropout behavior; tune buffers.</td><td>Yes</td></tr>
+        <tr><td>R-007</td><td>Privacy/Security</td><td>Recommended</td><td>Medium</td><td>Voice could include personal information and radio traffic is not private.</td><td>Use non-sensitive demo speech; document storage/transmission behavior.</td><td>Yes</td></tr>
+        <tr><td>R-008</td><td>Advanced feature</td><td>Advanced</td><td>Medium</td><td>Compression, visualization, or enclosure work can delay baseline demo.</td><td>Implement only after recommended voice link works.</td><td>No</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="checklist">
+    <h2>12. Human Review Checklist</h2>
+    <div class="checklist">
+      <label><input type="checkbox"> Scope approved</label>
+      <label><input type="checkbox"> Selected feature tier approved</label>
+      <label><input type="checkbox"> FRDM-MCXA153 confirmed as mandatory board</label>
+      <label><input type="checkbox"> FRDM-MCXA153 pinout checked</label>
+      <label><input type="checkbox"> Voltage compatibility checked</label>
+      <label><input type="checkbox"> Current limits checked</label>
+      <label><input type="checkbox"> Power budget checked</label>
+      <label><input type="checkbox"> External modules checked</label>
+      <label><input type="checkbox"> Advanced components approved or removed</label>
+      <label><input type="checkbox"> Sensor/actuator interfaces confirmed</label>
+      <label><input type="checkbox"> Firmware architecture approved</label>
+      <label><input type="checkbox"> Timing and memory constraints reviewed</label>
+      <label><input type="checkbox"> Test plan reviewed</label>
+      <label><input type="checkbox"> Traceability reviewed</label>
+      <label><input type="checkbox"> Safety/privacy/security risks reviewed</label>
+      <label><input type="checkbox"> AI assumptions accepted or rejected</label>
+      <label><input type="checkbox"> Implementation allowed to start: yes/no</label>
+    </div>
+  </section>
+
+  <section id="status">
+    <h2>13. Final Status</h2>
+    <div class="status">
+      <p><strong>READY FOR HUMAN REVIEW</strong></p>
+      <ul>
+        <li>The mandatory NXP FRDM-MCXA153 platform is represented as a fixed requirement.</li>
+        <li>Core, recommended, and advanced requirements are separated and traced to tests.</li>
+        <li>No exact MCU pins or SDK APIs are invented; generic capabilities are used until verification.</li>
+        <li>Power, voltage, timing, memory, RF behavior, privacy, and Li-ion battery risks remain explicit approval gates.</li>
+        <li>Implementation should wait until the human review checklist resolves the critical electrical and safety items.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>
