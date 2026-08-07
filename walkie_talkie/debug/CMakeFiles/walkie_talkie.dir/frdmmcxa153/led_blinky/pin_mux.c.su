@@ -1,0 +1,7 @@
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/devices/MCX/MCXA/MCXA153/drivers/fsl_clock.h:539:20:CLOCK_EnableClock	32	static
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/devices/MCX/MCXA/MCXA153/drivers/fsl_reset.h:204:20:RESET_ReleasePeripheralReset	16	static
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/port/fsl_port.h:360:20:PORT_SetPinConfig	32	static
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/port/fsl_port.h:463:20:PORT_SetPinMux	24	static
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/gpio/fsl_gpio.h:487:20:GPIO_SetPinInterruptConfig	24	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/frdmmcxa153/led_blinky/pin_mux.c:33:6:BOARD_InitBootPins	8	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/frdmmcxa153/led_blinky/pin_mux.c:61:6:BOARD_InitPins	24	static

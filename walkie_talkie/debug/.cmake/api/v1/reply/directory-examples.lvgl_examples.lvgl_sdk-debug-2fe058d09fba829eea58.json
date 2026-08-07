@@ -1,0 +1,19 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 11
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "examples/lvgl_examples/lvgl_sdk",
+		"source" : "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/examples/lvgl_examples/lvgl_sdk"
+	}
+}

@@ -1,0 +1,5 @@
+/home/albert/facultate/nxpschool/project/walkie_talkie/services/audio_stream_protocol.c:9:13:AudioStreamProtocol_WriteU16	16	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/services/audio_stream_protocol.c:15:17:AudioStreamProtocol_Crc16	32	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/services/audio_stream_protocol.c:32:25:AudioStreamProtocol_Encode	40	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/services/audio_stream_protocol.c:78:18:AudioStreamProtocol_EncodeControl	40	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/services/audio_stream_protocol.c:93:18:AudioStreamProtocol_EncodeAudio	40	static

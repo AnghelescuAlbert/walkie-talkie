@@ -1,0 +1,4 @@
+/home/albert/facultate/nxpschool/project/walkie_talkie/app/app_state_machine.c:5:13:AppStateMachine_IsAllowed	16	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/app/app_state_machine.c:28:6:AppStateMachine_Init	16	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/app/app_state_machine.c:36:18:AppStateMachine_Transition	16	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/app/app_state_machine.c:51:13:AppStateMachine_Get	16	static

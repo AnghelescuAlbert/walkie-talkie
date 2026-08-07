@@ -1,0 +1,19 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 11
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "components/timer_lptmr",
+		"source" : "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/components/timer_lptmr"
+	}
+}

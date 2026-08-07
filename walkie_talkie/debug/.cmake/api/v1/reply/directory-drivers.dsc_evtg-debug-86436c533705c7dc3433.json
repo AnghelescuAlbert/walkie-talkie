@@ -1,0 +1,19 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 11
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "drivers/dsc_evtg",
+		"source" : "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/dsc_evtg"
+	}
+}

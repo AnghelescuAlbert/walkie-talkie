@@ -1,0 +1,5 @@
+/home/albert/facultate/nxpschool/project/walkie_talkie/led_blinky/peripherals.c:107:13:SysTick_init	4	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/led_blinky/peripherals.c:173:13:ADC0_init	8	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/led_blinky/peripherals.c:244:13:LPUART0_init	8	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/led_blinky/peripherals.c:251:6:BOARD_InitPeripherals	8	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/led_blinky/peripherals.c:262:6:BOARD_InitBootPeripherals	8	static

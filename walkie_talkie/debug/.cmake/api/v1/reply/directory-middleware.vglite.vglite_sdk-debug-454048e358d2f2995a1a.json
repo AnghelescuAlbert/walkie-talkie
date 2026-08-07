@@ -1,0 +1,19 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 11
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "middleware/vglite/vglite_sdk",
+		"source" : "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/middleware/vglite/vglite_sdk"
+	}
+}

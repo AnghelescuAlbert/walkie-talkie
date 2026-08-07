@@ -1,0 +1,19 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 11
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "middleware/mcu_bootloader",
+		"source" : "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/middleware/mcu_bootloader"
+	}
+}

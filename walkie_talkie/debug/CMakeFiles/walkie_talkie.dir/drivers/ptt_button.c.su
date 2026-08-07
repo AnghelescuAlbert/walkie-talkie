@@ -1,0 +1,5 @@
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/gpio/fsl_gpio.h:428:24:GPIO_PinRead	16	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/drivers/ptt_button.c:5:13:PttButton_ReadRaw	24	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/drivers/ptt_button.c:11:18:PttButton_Init	32	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/drivers/ptt_button.c:26:6:PttButton_Update	24	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/drivers/ptt_button.c:53:6:PttButton_IsPressed	16	static

@@ -1,0 +1,4 @@
+/home/albert/facultate/nxpschool/project/walkie_talkie/drivers/audio_uart.c:3:13:AudioUart_TransferCallback	32	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/drivers/audio_uart.c:22:18:AudioUart_Init	48	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/drivers/audio_uart.c:51:18:AudioUart_TrySend	40	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/drivers/audio_uart.c:82:6:AudioUart_IsBusy	16	static

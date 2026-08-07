@@ -1,0 +1,6 @@
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/common/fsl_common_arm.h:983:24:DisableGlobalIRQ	16	static
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/common/fsl_common_arm.h:1009:20:EnableGlobalIRQ	24	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/app/app_events.c:7:6:AppEvents_Reset	16	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/app/app_events.c:14:6:AppEvents_PublishFromIsr	16	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/app/app_events.c:19:6:AppEvents_Publish	24	static
+/home/albert/facultate/nxpschool/project/walkie_talkie/app/app_events.c:26:10:AppEvents_TakeAll	16	static

@@ -1,0 +1,2323 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/python.cmake:28 (find_program)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/basic_settings.cmake:37 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:22 (include)"
+      - "CMakeLists.txt:10 (include)"
+    mode: "program"
+    variable: "Python3_EXECUTABLE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "python"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    found: "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/python"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/ruby.cmake:9 (find_program)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/basic_settings.cmake:38 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:22 (include)"
+      - "CMakeLists.txt:10 (include)"
+    mode: "program"
+    variable: "RUBY_EXECUTABLE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ruby"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/ruby"
+      - "/home/albert/.local/bin/ruby"
+      - "/home/albert/miniconda3/bin/ruby"
+      - "/usr/local/cuda-12.8/bin/ruby"
+      - "/home/albert/.cargo/bin/ruby"
+      - "/home/albert/bin/ruby"
+      - "/usr/local/sbin/ruby"
+      - "/usr/local/bin/ruby"
+      - "/usr/sbin/ruby"
+      - "/usr/bin/ruby"
+      - "/sbin/ruby"
+      - "/bin/ruby"
+      - "/usr/games/ruby"
+      - "/usr/local/games/ruby"
+      - "/snap/bin/ruby"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/uname"
+      - "/home/albert/.local/bin/uname"
+      - "/home/albert/miniconda3/bin/uname"
+      - "/usr/local/cuda-12.8/bin/uname"
+      - "/home/albert/.cargo/bin/uname"
+      - "/home/albert/bin/uname"
+      - "/usr/local/sbin/uname"
+      - "/usr/local/bin/uname"
+      - "/usr/sbin/uname"
+    found: "/usr/bin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:213 (message)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      The target system is: Generic -  - 
+      The host system is: Linux - 6.8.0-134-generic - x86_64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeNinjaFindMake.cmake:5 (find_program)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Program used to build from build.ninja files."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ninja-build"
+      - "ninja"
+      - "samu"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/ninja-build"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/ninja"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/samu"
+      - "/home/albert/.local/bin/ninja-build"
+      - "/home/albert/.local/bin/ninja"
+      - "/home/albert/.local/bin/samu"
+      - "/home/albert/miniconda3/bin/ninja-build"
+      - "/home/albert/miniconda3/bin/ninja"
+      - "/home/albert/miniconda3/bin/samu"
+      - "/usr/local/cuda-12.8/bin/ninja-build"
+      - "/usr/local/cuda-12.8/bin/ninja"
+      - "/usr/local/cuda-12.8/bin/samu"
+      - "/home/albert/.cargo/bin/ninja-build"
+      - "/home/albert/.cargo/bin/ninja"
+      - "/home/albert/.cargo/bin/samu"
+      - "/home/albert/bin/ninja-build"
+    found: "/home/albert/bin/ninja"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/"
+    found: "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      1
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-exit.o): in function `exit':
+      exit.c:(.text.exit+0x28): undefined reference to `_exit'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-closer.o): in function `_close_r':
+      closer.c:(.text._close_r+0x18): undefined reference to `_close'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-lseekr.o): in function `_lseek_r':
+      lseekr.c:(.text._lseek_r+0x24): undefined reference to `_lseek'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-readr.o): in function `_read_r':
+      readr.c:(.text._read_r+0x24): undefined reference to `_read'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-writer.o): in function `_write_r':
+      writer.c:(.text._write_r+0x24): undefined reference to `_write'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-sbrkr.o): in function `_sbrk_r':
+      sbrkr.c:(.text._sbrk_r+0x18): undefined reference to `_sbrk'
+      collect2: error: ld returned 1 exit status
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/"
+    found: "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.o"
+      
+      The C compiler identification is GNU, found in:
+        /home/albert/facultate/nxpschool/project/walkie_talkie/debug/CMakeFiles/4.4.0/CompilerIdC/CMakeCCompilerId.o
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-ar"
+      - "ar"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_RANLIB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-ranlib"
+      - "ranlib"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-strip"
+      - "strip"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-strip"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-ld"
+      - "ld"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-ld"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_NM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-nm"
+      - "nm"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-nm"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-readelf"
+      - "readelf"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-readelf"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-dlltool"
+      - "dlltool"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-dlltool"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-dlltool"
+      - "/home/albert/.local/bin/arm-none-eabi-dlltool"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-dlltool"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-dlltool"
+      - "/home/albert/.cargo/bin/arm-none-eabi-dlltool"
+      - "/home/albert/bin/arm-none-eabi-dlltool"
+      - "/usr/local/sbin/arm-none-eabi-dlltool"
+      - "/usr/local/bin/arm-none-eabi-dlltool"
+      - "/usr/sbin/arm-none-eabi-dlltool"
+      - "/usr/bin/arm-none-eabi-dlltool"
+      - "/sbin/arm-none-eabi-dlltool"
+      - "/bin/arm-none-eabi-dlltool"
+      - "/usr/games/arm-none-eabi-dlltool"
+      - "/usr/local/games/arm-none-eabi-dlltool"
+      - "/snap/bin/arm-none-eabi-dlltool"
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/dlltool"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/dlltool"
+      - "/home/albert/.local/bin/dlltool"
+      - "/home/albert/miniconda3/bin/dlltool"
+      - "/usr/local/cuda-12.8/bin/dlltool"
+      - "/home/albert/.cargo/bin/dlltool"
+      - "/home/albert/bin/dlltool"
+      - "/usr/local/sbin/dlltool"
+      - "/usr/local/bin/dlltool"
+      - "/usr/sbin/dlltool"
+      - "/usr/bin/dlltool"
+      - "/sbin/dlltool"
+      - "/bin/dlltool"
+      - "/usr/games/dlltool"
+      - "/usr/local/games/dlltool"
+      - "/snap/bin/dlltool"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-addr2line"
+      - "addr2line"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-addr2line"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-tapi"
+      - "tapi"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-tapi"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-tapi"
+      - "/home/albert/.local/bin/arm-none-eabi-tapi"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-tapi"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-tapi"
+      - "/home/albert/.cargo/bin/arm-none-eabi-tapi"
+      - "/home/albert/bin/arm-none-eabi-tapi"
+      - "/usr/local/sbin/arm-none-eabi-tapi"
+      - "/usr/local/bin/arm-none-eabi-tapi"
+      - "/usr/sbin/arm-none-eabi-tapi"
+      - "/usr/bin/arm-none-eabi-tapi"
+      - "/sbin/arm-none-eabi-tapi"
+      - "/bin/arm-none-eabi-tapi"
+      - "/usr/games/arm-none-eabi-tapi"
+      - "/usr/local/games/arm-none-eabi-tapi"
+      - "/snap/bin/arm-none-eabi-tapi"
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/tapi"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/tapi"
+      - "/home/albert/.local/bin/tapi"
+      - "/home/albert/miniconda3/bin/tapi"
+      - "/usr/local/cuda-12.8/bin/tapi"
+      - "/home/albert/.cargo/bin/tapi"
+      - "/home/albert/bin/tapi"
+      - "/usr/local/sbin/tapi"
+      - "/usr/local/bin/tapi"
+      - "/usr/sbin/tapi"
+      - "/usr/bin/tapi"
+      - "/sbin/tapi"
+      - "/bin/tapi"
+      - "/usr/games/tapi"
+      - "/usr/local/games/tapi"
+      - "/snap/bin/tapi"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc-ar-14.2"
+      - "arm-none-eabi-gcc-ar-14"
+      - "arm-none-eabi-gcc-ar14"
+      - "arm-none-eabi-gcc-ar"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/home/albert/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/sbin/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/sbin/arm-none-eabi-gcc-ar-14.2"
+      - "/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/games/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/local/games/arm-none-eabi-gcc-ar-14.2"
+      - "/snap/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ar-14"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ar-14"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ar-14"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ar-14"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ar-14"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ar-14"
+      - "/home/albert/bin/arm-none-eabi-gcc-ar-14"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar-14"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar-14"
+      - "/usr/sbin/arm-none-eabi-gcc-ar-14"
+      - "/usr/bin/arm-none-eabi-gcc-ar-14"
+      - "/sbin/arm-none-eabi-gcc-ar-14"
+      - "/bin/arm-none-eabi-gcc-ar-14"
+      - "/usr/games/arm-none-eabi-gcc-ar-14"
+      - "/usr/local/games/arm-none-eabi-gcc-ar-14"
+      - "/snap/bin/arm-none-eabi-gcc-ar-14"
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ar14"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ar14"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ar14"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ar14"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ar14"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ar14"
+      - "/home/albert/bin/arm-none-eabi-gcc-ar14"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar14"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar14"
+      - "/usr/sbin/arm-none-eabi-gcc-ar14"
+      - "/usr/bin/arm-none-eabi-gcc-ar14"
+      - "/sbin/arm-none-eabi-gcc-ar14"
+      - "/bin/arm-none-eabi-gcc-ar14"
+      - "/usr/games/arm-none-eabi-gcc-ar14"
+      - "/usr/local/games/arm-none-eabi-gcc-ar14"
+      - "/snap/bin/arm-none-eabi-gcc-ar14"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc-ranlib-14.2"
+      - "arm-none-eabi-gcc-ranlib-14"
+      - "arm-none-eabi-gcc-ranlib14"
+      - "arm-none-eabi-gcc-ranlib"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/home/albert/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/sbin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/games/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/local/games/arm-none-eabi-gcc-ranlib-14.2"
+      - "/snap/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/home/albert/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/sbin/arm-none-eabi-gcc-ranlib-14"
+      - "/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/games/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/local/games/arm-none-eabi-gcc-ranlib-14"
+      - "/snap/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ranlib14"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ranlib14"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ranlib14"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ranlib14"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ranlib14"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ranlib14"
+      - "/home/albert/bin/arm-none-eabi-gcc-ranlib14"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib14"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib14"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib14"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib14"
+      - "/sbin/arm-none-eabi-gcc-ranlib14"
+      - "/bin/arm-none-eabi-gcc-ranlib14"
+      - "/usr/games/arm-none-eabi-gcc-ranlib14"
+      - "/usr/local/games/arm-none-eabi-gcc-ranlib14"
+      - "/snap/bin/arm-none-eabi-gcc-ranlib14"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/"
+    found: "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      1
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-exit.o): in function `exit':
+      exit.c:(.text.exit+0x28): undefined reference to `_exit'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-closer.o): in function `_close_r':
+      closer.c:(.text._close_r+0x18): undefined reference to `_close'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-lseekr.o): in function `_lseek_r':
+      lseekr.c:(.text._lseek_r+0x24): undefined reference to `_lseek'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-readr.o): in function `_read_r':
+      readr.c:(.text._read_r+0x24): undefined reference to `_read'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-writer.o): in function `_write_r':
+      writer.c:(.text._write_r+0x24): undefined reference to `_write'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-sbrkr.o): in function `_sbrk_r':
+      sbrkr.c:(.text._sbrk_r+0x18): undefined reference to `_sbrk'
+      collect2: error: ld returned 1 exit status
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/"
+    found: "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CMakeCXXCompilerId.o"
+      
+      The CXX compiler identification is GNU, found in:
+        /home/albert/facultate/nxpschool/project/walkie_talkie/debug/CMakeFiles/4.4.0/CompilerIdCXX/CMakeCXXCompilerId.o
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc-ar-14.2"
+      - "arm-none-eabi-gcc-ar-14"
+      - "arm-none-eabi-gcc-ar14"
+      - "arm-none-eabi-gcc-ar"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/home/albert/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/sbin/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/sbin/arm-none-eabi-gcc-ar-14.2"
+      - "/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/games/arm-none-eabi-gcc-ar-14.2"
+      - "/usr/local/games/arm-none-eabi-gcc-ar-14.2"
+      - "/snap/bin/arm-none-eabi-gcc-ar-14.2"
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ar-14"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ar-14"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ar-14"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ar-14"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ar-14"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ar-14"
+      - "/home/albert/bin/arm-none-eabi-gcc-ar-14"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar-14"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar-14"
+      - "/usr/sbin/arm-none-eabi-gcc-ar-14"
+      - "/usr/bin/arm-none-eabi-gcc-ar-14"
+      - "/sbin/arm-none-eabi-gcc-ar-14"
+      - "/bin/arm-none-eabi-gcc-ar-14"
+      - "/usr/games/arm-none-eabi-gcc-ar-14"
+      - "/usr/local/games/arm-none-eabi-gcc-ar-14"
+      - "/snap/bin/arm-none-eabi-gcc-ar-14"
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ar14"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ar14"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ar14"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ar14"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ar14"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ar14"
+      - "/home/albert/bin/arm-none-eabi-gcc-ar14"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar14"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar14"
+      - "/usr/sbin/arm-none-eabi-gcc-ar14"
+      - "/usr/bin/arm-none-eabi-gcc-ar14"
+      - "/sbin/arm-none-eabi-gcc-ar14"
+      - "/bin/arm-none-eabi-gcc-ar14"
+      - "/usr/games/arm-none-eabi-gcc-ar14"
+      - "/usr/local/games/arm-none-eabi-gcc-ar14"
+      - "/snap/bin/arm-none-eabi-gcc-ar14"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc-ranlib-14.2"
+      - "arm-none-eabi-gcc-ranlib-14"
+      - "arm-none-eabi-gcc-ranlib14"
+      - "arm-none-eabi-gcc-ranlib"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/home/albert/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/sbin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/games/arm-none-eabi-gcc-ranlib-14.2"
+      - "/usr/local/games/arm-none-eabi-gcc-ranlib-14.2"
+      - "/snap/bin/arm-none-eabi-gcc-ranlib-14.2"
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/home/albert/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/sbin/arm-none-eabi-gcc-ranlib-14"
+      - "/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/games/arm-none-eabi-gcc-ranlib-14"
+      - "/usr/local/games/arm-none-eabi-gcc-ranlib-14"
+      - "/snap/bin/arm-none-eabi-gcc-ranlib-14"
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ranlib14"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ranlib14"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ranlib14"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ranlib14"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ranlib14"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ranlib14"
+      - "/home/albert/bin/arm-none-eabi-gcc-ranlib14"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib14"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib14"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib14"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib14"
+      - "/sbin/arm-none-eabi-gcc-ranlib14"
+      - "/bin/arm-none-eabi-gcc-ranlib14"
+      - "/usr/games/arm-none-eabi-gcc-ranlib14"
+      - "/usr/local/games/arm-none-eabi-gcc-ranlib14"
+      - "/snap/bin/arm-none-eabi-gcc-ranlib14"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:1328 (message)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineASMCompiler.cmake:174 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Checking whether the ASM compiler is GNU using "--version" matched "(GNU assembler)|(GCC)|(Free Software Foundation)":
+      arm-none-eabi-gcc (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119
+      Copyright (C) 2024 Free Software Foundation, Inc.
+      This is free software; see the source for copying conditions.  There is NO
+      warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineASMCompiler.cmake:271 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_ASM_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc-ar-"
+      - "arm-none-eabi-gcc-ar-"
+      - "arm-none-eabi-gcc-ar"
+      - "arm-none-eabi-gcc-ar"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ar-"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ar-"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ar-"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ar-"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ar-"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ar-"
+      - "/home/albert/bin/arm-none-eabi-gcc-ar-"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar-"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar-"
+      - "/usr/sbin/arm-none-eabi-gcc-ar-"
+      - "/usr/bin/arm-none-eabi-gcc-ar-"
+      - "/sbin/arm-none-eabi-gcc-ar-"
+      - "/bin/arm-none-eabi-gcc-ar-"
+      - "/usr/games/arm-none-eabi-gcc-ar-"
+      - "/usr/local/games/arm-none-eabi-gcc-ar-"
+      - "/snap/bin/arm-none-eabi-gcc-ar-"
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ar-"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ar-"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ar-"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ar-"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ar-"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ar-"
+      - "/home/albert/bin/arm-none-eabi-gcc-ar-"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar-"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar-"
+      - "/usr/sbin/arm-none-eabi-gcc-ar-"
+      - "/usr/bin/arm-none-eabi-gcc-ar-"
+      - "/sbin/arm-none-eabi-gcc-ar-"
+      - "/bin/arm-none-eabi-gcc-ar-"
+      - "/usr/games/arm-none-eabi-gcc-ar-"
+      - "/usr/local/games/arm-none-eabi-gcc-ar-"
+      - "/snap/bin/arm-none-eabi-gcc-ar-"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/snap/cmake/1556/share/cmake-4.4/Modules/CMakeDetermineASMCompiler.cmake:271 (include)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_ASM_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc-ranlib-"
+      - "arm-none-eabi-gcc-ranlib-"
+      - "arm-none-eabi-gcc-ranlib"
+      - "arm-none-eabi-gcc-ranlib"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/albert/bin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib-"
+      - "/sbin/arm-none-eabi-gcc-ranlib-"
+      - "/bin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/games/arm-none-eabi-gcc-ranlib-"
+      - "/usr/local/games/arm-none-eabi-gcc-ranlib-"
+      - "/snap/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/albert/.local/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/albert/miniconda3/bin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/local/cuda-12.8/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/albert/.cargo/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/albert/bin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib-"
+      - "/sbin/arm-none-eabi-gcc-ranlib-"
+      - "/bin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/games/arm-none-eabi-gcc-ranlib-"
+      - "/usr/local/games/arm-none-eabi-gcc-ranlib-"
+      - "/snap/bin/arm-none-eabi-gcc-ranlib-"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/flash/extensions.cmake:190 (find_program)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/flash/CMakeLists.txt:95 (find_arm_gdb)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/flash/CMakeLists.txt:149 (create_runners_yaml)"
+    mode: "program"
+    variable: "CMAKE_GDB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gdb-py"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/"
+    found: "/home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gdb-py"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PROGRAM_PATH:
+        - "/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/reports/CMakeLists.txt:115 (find_program)"
+    mode: "program"
+    variable: "PUNCOVER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "puncover"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/puncover"
+      - "/home/albert/.local/bin/puncover"
+      - "/home/albert/miniconda3/bin/puncover"
+      - "/usr/local/cuda-12.8/bin/puncover"
+      - "/home/albert/.cargo/bin/puncover"
+      - "/home/albert/bin/puncover"
+      - "/usr/local/sbin/puncover"
+      - "/usr/local/bin/puncover"
+      - "/usr/sbin/puncover"
+      - "/usr/bin/puncover"
+      - "/sbin/puncover"
+      - "/bin/puncover"
+      - "/usr/games/puncover"
+      - "/usr/local/games/puncover"
+      - "/snap/bin/puncover"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PROGRAM_PATH:
+        - "/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/reports/CMakeLists.txt:132 (find_program)"
+    mode: "program"
+    variable: "PAHOLE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "pahole"
+    candidate_directories:
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/"
+      - "/home/albert/.local/bin/"
+      - "/home/albert/miniconda3/bin/"
+      - "/usr/local/cuda-12.8/bin/"
+      - "/home/albert/.cargo/bin/"
+      - "/home/albert/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin/pahole"
+      - "/home/albert/.local/bin/pahole"
+      - "/home/albert/miniconda3/bin/pahole"
+      - "/usr/local/cuda-12.8/bin/pahole"
+      - "/home/albert/.cargo/bin/pahole"
+      - "/home/albert/bin/pahole"
+      - "/usr/local/sbin/pahole"
+      - "/usr/local/bin/pahole"
+      - "/usr/sbin/pahole"
+    found: "/usr/bin/pahole"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PROGRAM_PATH:
+        - "/bin"
+...
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:213 (message)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      The target system is: Generic -  - 
+      The host system is: Linux - 6.8.0-136-generic - x86_64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/"
+    found: "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      1
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-exit.o): in function `exit':
+      exit.c:(.text.exit+0x28): undefined reference to `_exit'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-closer.o): in function `_close_r':
+      closer.c:(.text._close_r+0x18): undefined reference to `_close'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-lseekr.o): in function `_lseek_r':
+      lseekr.c:(.text._lseek_r+0x24): undefined reference to `_lseek'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-readr.o): in function `_read_r':
+      readr.c:(.text._read_r+0x24): undefined reference to `_read'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-writer.o): in function `_write_r':
+      writer.c:(.text._write_r+0x24): undefined reference to `_write'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-sbrkr.o): in function `_sbrk_r':
+      sbrkr.c:(.text._sbrk_r+0x18): undefined reference to `_sbrk'
+      collect2: error: ld returned 1 exit status
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/"
+    found: "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.o"
+      
+      The C compiler identification is GNU, found in:
+        /home/albert/facultate/nxpschool/project/walkie_talkie/debug/CMakeFiles/4.4.2/CompilerIdC/CMakeCCompilerId.o
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/"
+    found: "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      1
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-exit.o): in function `exit':
+      exit.c:(.text.exit+0x28): undefined reference to `_exit'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-closer.o): in function `_close_r':
+      closer.c:(.text._close_r+0x18): undefined reference to `_close'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-lseekr.o): in function `_lseek_r':
+      lseekr.c:(.text._lseek_r+0x24): undefined reference to `_lseek'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-readr.o): in function `_read_r':
+      readr.c:(.text._read_r+0x24): undefined reference to `_read'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-writer.o): in function `_write_r':
+      writer.c:(.text._write_r+0x24): undefined reference to `_write'
+      /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/libc.a(libc_a-sbrkr.o): in function `_sbrk_r':
+      sbrkr.c:(.text._sbrk_r+0x18): undefined reference to `_sbrk'
+      collect2: error: ld returned 1 exit status
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/"
+    found: "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/albert/.mcuxpressotools/.mcux-venv-3.12/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/miniconda3/bin"
+        - "/usr/local/cuda-12.8/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/.cargo/bin"
+        - "/home/albert/.local/bin"
+        - "/home/albert/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /home/albert/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CMakeCXXCompilerId.o"
+      
+      The CXX compiler identification is GNU, found in:
+        /home/albert/facultate/nxpschool/project/walkie_talkie/debug/CMakeFiles/4.4.2/CompilerIdCXX/CMakeCXXCompilerId.o
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:1328 (message)"
+      - "/snap/cmake/1560/share/cmake-4.4/Modules/CMakeDetermineASMCompiler.cmake:174 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/cmake/extension/mcux.cmake:50 (__project)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Checking whether the ASM compiler is GNU using "--version" matched "(GNU assembler)|(GCC)|(Free Software Foundation)":
+      arm-none-eabi-gcc (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119
+      Copyright (C) 2024 Free Software Foundation, Inc.
+      This is free software; see the source for copying conditions.  There is NO
+      warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+      
+...

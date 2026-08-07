@@ -1,0 +1,7 @@
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/devices/MCX/MCXA/MCXA153/drivers/fsl_clock.h:539:20:CLOCK_EnableClock	32	static
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/devices/MCX/MCXA/MCXA153/drivers/fsl_clock.h:572:20:CLOCK_DisableClock	32	static
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/devices/MCX/MCXA/MCXA153/drivers/fsl_reset.h:204:20:RESET_ReleasePeripheralReset	16	static
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/inputmux/fsl_inputmux.c:70:17:INPUTMUX_GetInstance	24	static
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/inputmux/fsl_inputmux.c:98:6:INPUTMUX_Init	16	static
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/inputmux/fsl_inputmux.c:133:6:INPUTMUX_AttachSignal	32	static
+/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/inputmux/fsl_inputmux.c:202:6:INPUTMUX_Deinit	16	static

@@ -1,0 +1,59 @@
+# Agent Handoff Log
+
+Append new entries at the top of the **Entries** section. Keep each entry short,
+factual, and useful to the next agent. Do not delete or rewrite prior entries.
+
+## Entry template
+
+```text
+### YYYY-MM-DD — Agent <label>
+
+- Request: <what the user asked for>
+- Changed: <paths, or "none">
+- Implemented: <concise summary>
+- Verified: <commands/tests and actual result>
+- Open: <assumptions, risks, blockers>
+- Next: <one exact recommended next action>
+```
+
+## Entries
+
+### 2026-07-24 — Codex MAX4466/UART implementation agent
+
+- Request: Implement MAX4466 capture using ADC0_A13 and DMA, control capture
+  with SW2, stream sampled audio through LPUART0, play it on the laptop, and add
+  a short Python playback delay.
+- Changed: Firmware configuration/CMake, platform adapters, application
+  event/state/demo modules, PTT/microphone/UART drivers, stream protocol,
+  `led_blinky.c`, laptop tools, host tests, and demo architecture/test/wiring
+  documentation.
+- Implemented: Added 8 kHz hardware-triggered LPADC/eDMA capture into four
+  application-owned blocks, debounced PTT states, interrupt-driven 230400-baud
+  UART, versioned PCM frames with sequence/CRC, and a Python PortAudio player
+  with a configurable 100 ms prebuffer.
+- Verified: Debug preset configured and built successfully (29,656 bytes text,
+  4,728 bytes data); C protocol test passed with warnings treated as errors;
+  two Python parser tests and `py_compile` passed.
+- Open: No board was flashed or measured. MAX4466 voltage/bias, timer/DMA
+  cadence, SW2, MCU-Link UART at 230400, and actual laptop playback remain
+  hardware verification items.
+- Next: Measure the MAX4466 output range, flash the debug ELF, and run the
+  player with `--port` set to the board's virtual COM device.
+
+### 2026-07-24 — Codex planning agent
+
+- Request: Define a detailed modular implementation plan and persistent rules
+  for future agents, including per-component drivers, semaphore-ready
+  integration, and mandatory handoff summaries.
+- Changed: `AGENTS.md`, `walkie_talkie/docs/IMPLEMENTATION_PLAN.md`, and this
+  handoff log.
+- Implemented: Added repository-wide architecture/workflow rules, independent
+  driver contracts, application-owned synchronization rules, target source
+  layout, component responsibilities, staged implementation gates, and a
+  definition of done.
+- Verified: Reviewed the product README and current LED example/CMake layout;
+  documentation-only change, so no firmware build or hardware test was run.
+- Open: Exact SDK version, pins, peripheral instances, module variants, audio
+  timing values, RTOS choice, and electrical approvals remain unresolved.
+- Next: Complete Phase 0 by documenting the verified SDK build command and
+  official pin/power facts in `walkie_talkie/docs/PINOUT_AND_POWER.md`.
