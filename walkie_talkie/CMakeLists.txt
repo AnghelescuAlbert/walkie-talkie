@@ -27,6 +27,8 @@ mcux_add_source(
             common/project_status.h
             config/board_bindings.h
             config/project_config.h
+            drivers/audio_pwm.c
+            drivers/audio_pwm.h
             drivers/audio_uart.c
             drivers/audio_uart.h
             drivers/microphone_adc.c
@@ -39,6 +41,8 @@ mcux_add_source(
             platform/platform_time.h
             services/audio_stream_protocol.c
             services/audio_stream_protocol.h
+            tests/hardware/speaker_test.c
+            tests/hardware/speaker_test.h
 )
 
 mcux_add_source(

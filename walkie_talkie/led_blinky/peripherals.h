@@ -13,6 +13,7 @@
 #include "fsl_lpadc.h"
 #include "fsl_lpuart.h"
 #include "fsl_clock.h"
+#include "fsl_ctimer.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -37,12 +38,37 @@ extern "C" {
 #define LPUART0_PERIPHERAL LPUART0
 /* Definition of the clock source frequency */
 #define LPUART0_CLOCK_SOURCE 48000000UL
+/* Definition of peripheral ID */
+#define CTIMER1_PERIPHERAL CTIMER1
+/* Timer tick frequency in Hz (input frequency of the timer) */
+#define CTIMER1_TICK_FREQ 48000000UL
+/* Timer tick period in ns (input period of the timer) */
+#define CTIMER1_TICK_PERIOD 21UL
+/* Definition of PWM period channel. */
+#define CTIMER1_PWM_PERIOD_CH kCTIMER_Match_0
+/* Definition of PWM period */
+#define CTIMER1_PWM_PERIOD 127
+/* Definition of peripheral ID */
+#define CTIMER2_PERIPHERAL CTIMER2
+/* Timer tick frequency in Hz (input frequency of the timer) */
+#define CTIMER2_TICK_FREQ 48000000UL
+/* Timer tick period in ns (input period of the timer) */
+#define CTIMER2_TICK_PERIOD 21UL
+/* Definition of PWM period channel. */
+#define CTIMER2_PWM_PERIOD_CH kCTIMER_Match_0
+/* Definition of channel 0 ID */
+#define CTIMER2_MATCH_0_CHANNEL kCTIMER_Match_0
+/* CTIMER2 interrupt vector ID (number). */
+#define CTIMER2_TIMER_IRQN CTIMER2_IRQn
 
 /***********************************************************************************************************************
  * Global variables
  **********************************************************************************************************************/
 extern const lpadc_config_t ADC0_config;
 extern const lpuart_config_t LPUART0_config;
+extern const ctimer_config_t CTIMER1_config;
+extern const ctimer_config_t CTIMER2_config;
+extern const ctimer_match_config_t CTIMER2_Match_0_config;
 
 /***********************************************************************************************************************
  * Initialization functions

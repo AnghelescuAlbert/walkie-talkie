@@ -1,5 +1,0 @@
-/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/arch/arm/CMSIS/Core/Include/core_cm33.h:2555:22:__NVIC_SetPriority	16	static
-/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/arch/arm/CMSIS/Core/Include/core_cm33.h:3108:26:SysTick_Config	16	static
-/home/albert/facultate/nxpschool/project/walkie_talkie/platform/platform_time.c:8:18:PlatformTime_Init	8	static
-/home/albert/facultate/nxpschool/project/walkie_talkie/platform/platform_time.c:20:10:PlatformTime_GetMilliseconds	4	static
-/home/albert/facultate/nxpschool/project/walkie_talkie/platform/platform_time.c:25:6:SysTick_Handler	4	static

@@ -1,8 +1,0 @@
-/home/albert/facultate/nxpschool/project/walkie_talkie/app/audio_uart_demo.c:38:13:AudioUartDemo_OnAudioBlockReady	16	static
-/home/albert/facultate/nxpschool/project/walkie_talkie/app/audio_uart_demo.c:44:13:AudioUartDemo_OnUartTxDone	16	static
-/home/albert/facultate/nxpschool/project/walkie_talkie/app/audio_uart_demo.c:50:13:AudioUartDemo_EnterFault	8	static
-/home/albert/facultate/nxpschool/project/walkie_talkie/app/audio_uart_demo.c:56:25:AudioUartDemo_SendControl	32	static
-/home/albert/facultate/nxpschool/project/walkie_talkie/app/audio_uart_demo.c:78:25:AudioUartDemo_TrySendAudio	48	static
-/home/albert/facultate/nxpschool/project/walkie_talkie/app/audio_uart_demo.c:121:13:AudioUartDemo_HandleTxDone	8	static
-/home/albert/facultate/nxpschool/project/walkie_talkie/app/audio_uart_demo.c:140:18:AudioUartDemo_Init	104	static
-/home/albert/facultate/nxpschool/project/walkie_talkie/app/audio_uart_demo.c:209:6:AudioUartDemo_RunOnce	16	static

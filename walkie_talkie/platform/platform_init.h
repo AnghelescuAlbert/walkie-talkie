@@ -4,5 +4,6 @@
 #include "common/project_status.h"
 
 project_status_t Platform_InitAudioCaptureRouting(void);
+project_status_t Platform_InitAudioPlaybackRouting(void);
 
 #endif /* PLATFORM_INIT_H */

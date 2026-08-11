@@ -1,3 +1,0 @@
-/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/lptmr/fsl_lptmr.c:83:6:LPTMR_Init	16	static
-/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/lptmr/fsl_lptmr.c:111:6:LPTMR_Deinit	16	static
-/home/albert/facultate/nxpschool/sdk/mcuxsdk/mcuxsdk/drivers/lptmr/fsl_lptmr.c:144:6:LPTMR_GetDefaultConfig	16	static

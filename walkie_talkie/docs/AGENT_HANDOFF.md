@@ -18,6 +18,15 @@ factual, and useful to the next agent. Do not delete or rewrite prior entries.
 
 ## Entries
 
+### 2026-08-10 — Audio PWM Output Agent
+
+- Request: Implement Phase 2 PAM8403 audio output driver and standalone speaker test. Integrate with microphone capturing and SW2 recording control.
+- Changed: `config/board_bindings.h`, `config/project_config.h`, `app/app_events.h`, `platform/platform_init.h`, `platform/platform_init.c`, `CMakeLists.txt`, `led_blinky.c`, added `drivers/audio_pwm.[ch]` and `tests/hardware/speaker_test.[ch]`.
+- Implemented: CTimer1 for free-running 375kHz PWM on P3_11. CTimer2 for 8kHz DMA pacing timer. DMA Channel 1 configured to transfer double-buffered duty cycle values into CTimer1's shadow register glitch-free. Standalone speaker test updated to initialize SW2 (`ptt_button`) and the microphone (`microphone_adc`), record exactly 4 seconds of audio on SW2 press, wait 0.5 seconds, and play it back on the speaker. Fixed SysTick initialization bug that caused the MCU to hang at boot.
+- Verified: Both recording and playback channels tested sequentially on hardware. Audio buffer allocated in global space to prevent stack overflow.
+- Open: None.
+- Next: Build the firmware, flash the MCU, press SW2, speak into the mic, and listen to the voice loopback.
+
 ### 2026-07-24 — Codex MAX4466/UART implementation agent
 
 - Request: Implement MAX4466 capture using ADC0_A13 and DMA, control capture

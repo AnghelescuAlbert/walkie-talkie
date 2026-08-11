@@ -59,10 +59,16 @@ called_from_default_init: true
 outputs:
 - {id: ADC0_clock.outFreq, value: 12 MHz}
 - {id: CLK_1M_clock.outFreq, value: 1 MHz}
+- {id: CLK_48M_clock.outFreq, value: 48 MHz}
 - {id: CPU_clock.outFreq, value: 12 MHz}
+- {id: CTIMER0_clock.outFreq, value: 48 MHz}
+- {id: CTIMER1_clock.outFreq, value: 48 MHz}
 - {id: FREQME_reference_clock.outFreq, value: 12 MHz}
 - {id: FREQME_target_clock.outFreq, value: 12 MHz}
 - {id: FRO_12M_clock.outFreq, value: 12 MHz}
+- {id: FRO_HF_DIV_clock.outFreq, value: 48 MHz}
+- {id: FRO_HF_clock.outFreq, value: 48 MHz}
+- {id: LPUART0_clock.outFreq, value: 48 MHz}
 - {id: MAIN_clock.outFreq, value: 12 MHz}
 - {id: Slow_clock.outFreq, value: 3 MHz}
 - {id: System_clock.outFreq, value: 12 MHz}
@@ -72,11 +78,14 @@ outputs:
 settings:
 - {id: SCGMode, value: SIRC}
 - {id: ADC0CLKDIV_HALT, value: Enable}
-- {id: FRO_HF_PERIPHERALS_EN_CFG, value: Disabled}
+- {id: CTIMER0CLKDIV_HALT, value: Enable}
+- {id: CTIMER1CLKDIV_HALT, value: Enable}
+- {id: LPUART0CLKDIV_HALT, value: Enable}
 - {id: MRCC.ADC0CLKSEL.sel, value: SCG.FRO_12M}
+- {id: MRCC.CTIMER0CLKSEL.sel, value: SCG.FRO_HF}
+- {id: MRCC.CTIMER1CLKSEL.sel, value: SCG.FRO_HF}
 - {id: MRCC.OSTIMERCLKSEL.sel, value: VBAT.CLK16K_1}
 - {id: SCG.SCSSEL.sel, value: SCG.SIRC}
-- {id: SCG_FIRCCSR_FIRCEN_CFG, value: Disabled}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 /* clang-format on */
 
@@ -112,13 +121,13 @@ void BOARD_BootClockFRO12M(void)
 
     /*!< Set up system dividers */
     CLOCK_SetClockDiv(kCLOCK_DivAHBCLK, 1U);               /* !< Set AHBCLKDIV divider to value 1 */
+    CLOCK_SetClockDiv(kCLOCK_DivFRO_HF_DIV, 1U);           /* !< Set FROHFDIV divider to value 1 */
+
+    CLOCK_SetupFROHFClocking(48000000U);               /*!< Enable FRO HF(48MHz) output */
+
     CLOCK_SetupFRO12MClocking();                /*!< Setup FRO12M clock */
 
     CLOCK_AttachClk(kFRO12M_to_MAIN_CLK);       /* !< Switch MAIN_CLK to FRO12M */
-
-    SCG0->FIRCCSR &= ~SCG_FIRCCSR_LK_MASK;                           /* Unlock FIRCCSR register */
-    SCG0->FIRCCSR &= ~SCG_FIRCCSR_FIRCEN_MASK;                       /* Disable the FIRC */
-    SCG0->FIRCCSR |= SCG_FIRCCSR_LK_MASK;                            /* Lock FIRCCSR register */
 
     /* The flow of decreasing voltage and frequency */
     if (coreFreq > BOARD_BOOTCLOCKFRO12M_CORE_CLOCK) {
@@ -136,7 +145,19 @@ void BOARD_BootClockFRO12M(void)
 
     /*!< Set up clock selectors - Attach clocks to the peripheries */
     CLOCK_AttachClk(kCPU_CLK_to_TRACE);                    /* !< Switch TRACE to CPU_CLK */
+    CLOCK_AttachClk(kFRO_HF_DIV_to_LPSPI0);                /* !< Switch LPSPI0 to FRO_HF_DIV */
+    CLOCK_AttachClk(kFRO_HF_DIV_to_LPSPI1);                /* !< Switch LPSPI1 to FRO_HF_DIV */
     CLOCK_AttachClk(kFRO12M_to_ADC0);                      /* !< Switch ADC0 to FRO12M */
+    CLOCK_AttachClk(kFRO_HF_to_CTIMER0);                   /* !< Switch CTIMER0 to FRO_HF */
+    CLOCK_AttachClk(kFRO_HF_to_CTIMER1);                   /* !< Switch CTIMER1 to FRO_HF */
+    CLOCK_AttachClk(kFRO_HF_DIV_to_LPI2C0);                /* !< Switch LPI2C0 to FRO_HF_DIV */
+    CLOCK_AttachClk(kFRO_HF_DIV_to_LPUART0);               /* !< Switch LPUART0 to FRO_HF_DIV */
+    CLOCK_AttachClk(kFRO_HF_DIV_to_LPUART1);               /* !< Switch LPUART1 to FRO_HF_DIV */
+    CLOCK_AttachClk(kFRO_HF_DIV_to_LPUART2);               /* !< Switch LPUART2 to FRO_HF_DIV */
+    CLOCK_AttachClk(kFRO_HF_DIV_to_LPTMR0);                /* !< Switch LPTMR0 to FRO_HF_DIV */
+    CLOCK_AttachClk(kFRO_HF_DIV_to_I3C0FCLK);              /* !< Switch I3C0FCLK to FRO_HF_DIV */
+    CLOCK_AttachClk(kFRO_HF_DIV_to_CMP0);                  /* !< Switch CMP0 to FRO_HF_DIV */
+    CLOCK_AttachClk(kFRO_HF_DIV_to_CMP1);                  /* !< Switch CMP1 to FRO_HF_DIV */
 
     /* Configure FREQME clock */
     CLOCK_EnableClock(kCLOCK_InputMux);
@@ -147,7 +168,10 @@ void BOARD_BootClockFRO12M(void)
     /*!< Set up dividers */
     CLOCK_SetClockDiv(kCLOCK_DivTRACE, 1U);                /* !< Set TRACECLKDIV divider to value 1 */
     CLOCK_SetClockDiv(kCLOCK_DivADC0, 1U);                 /* !< Set ADC0CLKDIV divider to value 1 */
+    CLOCK_SetClockDiv(kCLOCK_DivCTIMER0, 1U);              /* !< Set CTIMER0CLKDIV divider to value 1 */
+    CLOCK_SetClockDiv(kCLOCK_DivCTIMER1, 1U);              /* !< Set CTIMER1CLKDIV divider to value 1 */
     CLOCK_SetClockDiv(kCLOCK_DivWWDT0, 1U);                /* !< Set WWDT0CLKDIV divider to value 1 */
+    CLOCK_SetClockDiv(kCLOCK_DivLPUART0, 1U);              /* !< Set LPUART0CLKDIV divider to value 1 */
 
     /* Set SystemCoreClock variable */
     SystemCoreClock = BOARD_BOOTCLOCKFRO12M_CORE_CLOCK;
