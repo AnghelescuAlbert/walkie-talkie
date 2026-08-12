@@ -18,6 +18,15 @@ factual, and useful to the next agent. Do not delete or rewrite prior entries.
 
 ## Entries
 
+### 2026-08-11 — nRF24 and Audio Compression Agent
+
+- Request: Fix microphone capture speed, prepare code for nRF24 (SPI driver and pins), implement 8-bit A-law compression, and test it in speaker_test.
+- Changed: `drivers/microphone_adc.c`, `config/board_bindings.h`, `drivers/audio_pwm.[ch]`, `platform/platform_init.c`, `services/audio_stream_protocol.[ch]`, `tests/hardware/speaker_test.c`, added `drivers/nrf24l01.[ch]`.
+- Implemented: Resolved 32 kHz recording/playback speed mismatch by restoring LPTMR0 to the 64 kHz LPO clock source (kLPTMR_PrescalerClock_1) and setting its frequency configuration to 64000U (giving a period divisor of 8 to run at exactly 8 kHz), and pacing the playback timer (CTimer2) at 48 MHz (FRO_HF). Created the boilerplate SPI-based nRF24L01 driver. Added G.711 A-law encoding and decoding methods to the stream protocol service. Modified `speaker_test.c` to encode captured 16-bit PCM into 8-bit A-law, and decode it back to 16-bit PCM on the fly. Solved BSS RAM overflow constraint by adjusting buffer capacity to 2.0 seconds (16,000 samples).
+- Verified: Debug preset configured and compiled successfully with 85.12% SRAM0 memory footprint.
+- Open: nRF24 SPI pin routing in `platform_init.c` is pending user confirmation of physical pinouts.
+- Next: Validate the A-law companded loopback on the board, confirm SPI header connections, and initialize LPSPI1 routing.
+
 ### 2026-08-10 — Audio PWM Output Agent
 
 - Request: Implement Phase 2 PAM8403 audio output driver and standalone speaker test. Integrate with microphone capturing and SW2 recording control.

@@ -1,7 +1,11 @@
 {
   "projects": [{
     "core": "cm33_core0",
-    "addComponents": [],
+    "addComponents": [{
+      "kconfig_id": "driver.lpspi",
+      "manifest_id": "platform.drivers.lpspi",
+      "version": "2.7.6"
+    }],
     "device_package": "MCXA153VLH",
     "addIncludes": [],
     "projectBoardFolder": "/home/albert/facultate/nxpschool/project/walkie_talkie/frdmmcxa153",

@@ -14,6 +14,7 @@
 #include "fsl_lpuart.h"
 #include "fsl_clock.h"
 #include "fsl_ctimer.h"
+#include "fsl_lpspi.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -60,6 +61,11 @@ extern "C" {
 #define CTIMER2_MATCH_0_CHANNEL kCTIMER_Match_0
 /* CTIMER2 interrupt vector ID (number). */
 #define CTIMER2_TIMER_IRQN CTIMER2_IRQn
+/* BOARD_InitPeripherals defines for LPSPI1 */
+/* Definition of peripheral ID */
+#define LPSPI1_PERIPHERAL LPSPI1
+/* Definition of clock source */
+#define LPSPI1_CLOCK_FREQ 48000000UL
 
 /***********************************************************************************************************************
  * Global variables
@@ -69,6 +75,7 @@ extern const lpuart_config_t LPUART0_config;
 extern const ctimer_config_t CTIMER1_config;
 extern const ctimer_config_t CTIMER2_config;
 extern const ctimer_match_config_t CTIMER2_Match_0_config;
+extern const lpspi_master_config_t LPSPI1_config;
 
 /***********************************************************************************************************************
  * Initialization functions

@@ -68,7 +68,7 @@ static project_status_t MicrophoneAdc_ConfigureTimer(microphone_adc_t *self)
     }
 
     LPTMR_GetDefaultConfig(&timer_config);
-    timer_config.prescalerClockSource = kLPTMR_PrescalerClock_0;
+    timer_config.prescalerClockSource = kLPTMR_PrescalerClock_1;
     LPTMR_Init(self->config.timer, &timer_config);
     LPTMR_SetTimerPeriod(self->config.timer, period_ticks);
     return kProjectStatus_Ok;

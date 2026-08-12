@@ -69,6 +69,7 @@ outputs:
 - {id: FRO_12M_clock.outFreq, value: 12 MHz}
 - {id: FRO_HF_DIV_clock.outFreq, value: 48 MHz}
 - {id: FRO_HF_clock.outFreq, value: 48 MHz}
+- {id: LPSPI1_clock.outFreq, value: 48 MHz}
 - {id: LPUART0_clock.outFreq, value: 48 MHz}
 - {id: MAIN_clock.outFreq, value: 12 MHz}
 - {id: Slow_clock.outFreq, value: 3 MHz}
@@ -82,6 +83,7 @@ settings:
 - {id: CTIMER0CLKDIV_HALT, value: Enable}
 - {id: CTIMER1CLKDIV_HALT, value: Enable}
 - {id: CTIMER2CLKDIV_HALT, value: Enable}
+- {id: LPSPI1CLKDIV_HALT, value: Enable}
 - {id: LPUART0CLKDIV_HALT, value: Enable}
 - {id: MRCC.ADC0CLKSEL.sel, value: SCG.FRO_12M}
 - {id: MRCC.CTIMER0CLKSEL.sel, value: SCG.FRO_HF}
@@ -177,6 +179,7 @@ void BOARD_BootClockFRO12M(void)
     CLOCK_SetClockDiv(kCLOCK_DivCTIMER2, 1U);              /* !< Set CTIMER2CLKDIV divider to value 1 */
     CLOCK_SetClockDiv(kCLOCK_DivWWDT0, 1U);                /* !< Set WWDT0CLKDIV divider to value 1 */
     CLOCK_SetClockDiv(kCLOCK_DivLPUART0, 1U);              /* !< Set LPUART0CLKDIV divider to value 1 */
+    CLOCK_SetClockDiv(kCLOCK_DivLPSPI1, 1U);               /* !< Set LPSPI1CLKDIV divider to value 1 */
 
     /* Set SystemCoreClock variable */
     SystemCoreClock = BOARD_BOOTCLOCKFRO12M_CORE_CLOCK;

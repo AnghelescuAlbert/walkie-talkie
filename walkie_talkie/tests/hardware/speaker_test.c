@@ -9,6 +9,7 @@
 #include "platform/platform_init.h"
 #include "platform/platform_time.h"
 #include "fsl_gpio.h"
+#include "services/audio_stream_protocol.h"
 
 typedef enum {
     kState_Idle,
@@ -22,8 +23,9 @@ static microphone_adc_t s_microphone;
 static microphone_adc_dma_storage_t s_dma_storage;
 static audio_pwm_t s_audio_pwm;
 
-// 4 seconds of audio at 8 kHz sample rate (16-bit PCM)
-static int16_t s_recorded_audio[32000];
+// 2 seconds of compressed A-law audio (8-bit PCM)
+#define TEST_RECORD_SAMPLES (16000U)
+static uint8_t s_recorded_audio[TEST_RECORD_SAMPLES];
 static volatile uint32_t s_recorded_samples = 0;
 
 static void SpeakerTest_OnAudioBlockReady(void *user_data)
@@ -44,6 +46,16 @@ project_status_t SpeakerTest_Run(void)
     {
         return status;
     }
+
+    PRINTF("\r\n[TEST] Running target A-law codec validation:\r\n");
+    int16_t test_vals[] = {0, 100, 1000, 5000, 16000, 32000, -100, -1000, -5000, -16000, -32000};
+    for (int i = 0; i < 11; i++)
+    {
+        uint8_t enc = AudioStreamProtocol_LinearToALaw(test_vals[i]);
+        int16_t dec = AudioStreamProtocol_ALawToLinear(enc);
+        PRINTF("Target Val: %d -> Enc: 0x%02X -> Dec: %d\r\n", test_vals[i], enc, dec);
+    }
+    PRINTF("[TEST] Codec validation finished.\r\n\r\n");
 
     // Wait for peripherals to settle
     uint32_t boot_time = PlatformTime_GetMilliseconds();
@@ -130,7 +142,7 @@ project_status_t SpeakerTest_Run(void)
         {
             if (button_changed && PttButton_IsPressed(&s_ptt))
             {
-                PRINTF("[TEST] Recording started (4 seconds)... \r\n");
+                PRINTF("[TEST] Recording started (2 seconds)... \r\n");
                 s_recorded_samples = 0;
                 state = kState_Recording;
                 MicrophoneAdc_Start(&s_microphone);
@@ -147,15 +159,17 @@ project_status_t SpeakerTest_Run(void)
                 {
                     for (size_t i = 0; i < count; i++)
                     {
-                        if (s_recorded_samples < 32000)
+                        if (s_recorded_samples < TEST_RECORD_SAMPLES)
                         {
-                            s_recorded_audio[s_recorded_samples++] = MicrophoneAdc_RawToPcm16(raw_samples[i]);
+                            // Compress 16-bit PCM to 8-bit A-law for storage
+                            int16_t pcm16 = MicrophoneAdc_RawToPcm16(raw_samples[i]);
+                            s_recorded_audio[s_recorded_samples++] = AudioStreamProtocol_LinearToALaw(pcm16);
                         }
                     }
                     MicrophoneAdc_ReleaseBlock(&s_microphone);
                 }
 
-                if (s_recorded_samples >= 32000)
+                if (s_recorded_samples >= TEST_RECORD_SAMPLES)
                 {
                     MicrophoneAdc_Stop(&s_microphone);
                     PRINTF("[TEST] Recording finished. Pausing 0.5s...\r\n");
@@ -178,15 +192,22 @@ project_status_t SpeakerTest_Run(void)
         {
             if ((events & (uint32_t)kAppEvent_AudioPlaybackNeeded) != 0U)
             {
-                while (AudioPwm_IsBlockConsumed(&s_audio_pwm) && (play_index < 32000))
+                while (AudioPwm_IsBlockConsumed(&s_audio_pwm) && (play_index < TEST_RECORD_SAMPLES))
                 {
-                    uint32_t samples_to_send = 32000 - play_index;
+                    uint32_t samples_to_send = TEST_RECORD_SAMPLES - play_index;
                     if (samples_to_send > PROJECT_AUDIO_BLOCK_SAMPLES)
                     {
                         samples_to_send = PROJECT_AUDIO_BLOCK_SAMPLES;
                     }
 
-                    if (AudioPwm_SubmitBlock(&s_audio_pwm, &s_recorded_audio[play_index], samples_to_send) == kProjectStatus_Ok)
+                    // Decompress 8-bit A-law to 16-bit PCM on the fly
+                    int16_t decompressed_block[PROJECT_AUDIO_BLOCK_SAMPLES];
+                    for (size_t i = 0; i < samples_to_send; i++)
+                    {
+                        decompressed_block[i] = AudioStreamProtocol_ALawToLinear(s_recorded_audio[play_index + i]);
+                    }
+
+                    if (AudioPwm_SubmitBlock(&s_audio_pwm, decompressed_block, samples_to_send) == kProjectStatus_Ok)
                     {
                         play_index += samples_to_send;
                     }
@@ -196,7 +217,7 @@ project_status_t SpeakerTest_Run(void)
                     }
                 }
 
-                if (play_index >= 32000)
+                if (play_index >= TEST_RECORD_SAMPLES)
                 {
                     // Let the last blocks play through
                     uint32_t drain_start = PlatformTime_GetMilliseconds();

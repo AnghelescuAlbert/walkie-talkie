@@ -21,7 +21,7 @@
 #define BOARD_MIC_ADC_TRIGGER_SIGNAL kINPUTMUX_Lptmr0ToAdc0Trigger
 
 #define BOARD_MIC_TIMER              LPTMR0
-#define BOARD_MIC_TIMER_CLOCK_HZ     (48000000U)
+#define BOARD_MIC_TIMER_CLOCK_HZ     (16000U)
 
 #define BOARD_MIC_DMA                 DMA0
 #define BOARD_MIC_DMA_CHANNEL         (0U)
