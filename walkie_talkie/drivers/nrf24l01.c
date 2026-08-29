@@ -75,13 +75,12 @@ project_status_t Nrf24_Init(nrf24_t *self, const nrf24_config_t *config)
     rf_setup |= (uint8_t)(self->config.power << 1U);
     Nrf24_WriteRegByte(self, NRF24_REG_RF_SETUP, rf_setup);
 
-    // Disable auto-retransmit on pipe 0 (keep it basic/non-blocking for real-time audio)
-    // or configure it if needed. Let's enable Auto-ACK on pipe 0.
-    Nrf24_WriteRegByte(self, NRF24_REG_EN_AA, 0x01U); // Enable Auto-ACK on pipe 0
+    // Disable Auto-ACK on all pipes for real-time audio broadcasting (like UDP)
+    Nrf24_WriteRegByte(self, NRF24_REG_EN_AA, 0x00U); 
     Nrf24_WriteRegByte(self, NRF24_REG_EN_RXADDR, 0x01U); // Enable RX address pipe 0
     
-    // Configure retransmissions: 15 retries, 1000us delay (0x3F)
-    Nrf24_WriteRegByte(self, NRF24_REG_SETUP_RETR, 0x3FU);
+    // Disable retransmissions
+    Nrf24_WriteRegByte(self, NRF24_REG_SETUP_RETR, 0x00U);
 
     // Enable dynamic payload length (optional, but keep it fixed size for stability)
     Nrf24_WriteRegByte(self, NRF24_REG_DYNPD, 0x00U);
@@ -223,6 +222,22 @@ project_status_t Nrf24_ReadPayload(nrf24_t *self, uint8_t *data, size_t size)
     {
         data[i] = Nrf24_SpiTransfer(self, NRF24_CMD_NOP);
     }
+    Nrf24_Deselect(self);
+    return kProjectStatus_Ok;
+}
+
+project_status_t Nrf24_FlushTx(nrf24_t *self)
+{
+    Nrf24_Select(self);
+    Nrf24_SpiTransfer(self, NRF24_CMD_FLUSH_TX);
+    Nrf24_Deselect(self);
+    return kProjectStatus_Ok;
+}
+
+project_status_t Nrf24_FlushRx(nrf24_t *self)
+{
+    Nrf24_Select(self);
+    Nrf24_SpiTransfer(self, NRF24_CMD_FLUSH_RX);
     Nrf24_Deselect(self);
     return kProjectStatus_Ok;
 }

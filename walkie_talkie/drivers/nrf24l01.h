@@ -105,6 +105,8 @@ uint8_t          Nrf24_ReadRegByte(nrf24_t *self, uint8_t reg);
 
 project_status_t Nrf24_WritePayload(nrf24_t *self, const uint8_t *data, size_t size);
 project_status_t Nrf24_ReadPayload(nrf24_t *self, uint8_t *data, size_t size);
+project_status_t Nrf24_FlushTx(nrf24_t *self);
+project_status_t Nrf24_FlushRx(nrf24_t *self);
 
 project_status_t Nrf24_ClearInterrupts(nrf24_t *self, uint8_t flags);
 uint8_t          Nrf24_GetStatus(nrf24_t *self);

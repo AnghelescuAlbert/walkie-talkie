@@ -27,6 +27,7 @@ static audio_pwm_t s_audio_pwm;
 #define TEST_RECORD_SAMPLES (16000U)
 static uint8_t s_recorded_audio[TEST_RECORD_SAMPLES];
 static volatile uint32_t s_recorded_samples = 0;
+static int32_t s_filter_state = 0;
 
 static void SpeakerTest_OnAudioBlockReady(void *user_data)
 {
@@ -161,9 +162,12 @@ project_status_t SpeakerTest_Run(void)
                     {
                         if (s_recorded_samples < TEST_RECORD_SAMPLES)
                         {
-                            // Compress 16-bit PCM to 8-bit A-law for storage
                             int16_t pcm16 = MicrophoneAdc_RawToPcm16(raw_samples[i]);
-                            s_recorded_audio[s_recorded_samples++] = AudioStreamProtocol_LinearToALaw(pcm16);
+                            // Gentle first-order IIR LPF: y[n] = 0.75 * x[n] + 0.25 * y[n-1]
+                            s_filter_state = (3 * pcm16 + s_filter_state) / 4;
+                            
+                            // Compress filtered 16-bit PCM to 8-bit A-law for storage
+                            s_recorded_audio[s_recorded_samples++] = AudioStreamProtocol_LinearToALaw((int16_t)s_filter_state);
                         }
                     }
                     MicrophoneAdc_ReleaseBlock(&s_microphone);

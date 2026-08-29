@@ -33,6 +33,8 @@ mcux_add_source(
             drivers/audio_uart.h
             drivers/microphone_adc.c
             drivers/microphone_adc.h
+            drivers/nrf24l01.c
+            drivers/nrf24l01.h
             drivers/ptt_button.c
             drivers/ptt_button.h
             platform/platform_init.c
@@ -41,6 +43,14 @@ mcux_add_source(
             platform/platform_time.h
             services/audio_stream_protocol.c
             services/audio_stream_protocol.h
+            services/radio_link.c
+            services/radio_link.h
+            services/voice_packet.c
+            services/voice_packet.h
+            tests/hardware/nrf24_test.c
+            tests/hardware/nrf24_test.h
+            tests/hardware/radio_audio_test.c
+            tests/hardware/radio_audio_test.h
             tests/hardware/speaker_test.c
             tests/hardware/speaker_test.h
 )

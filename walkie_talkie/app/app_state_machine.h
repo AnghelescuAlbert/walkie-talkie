@@ -10,6 +10,7 @@ typedef enum
     kAppState_Startup = 0,
     kAppState_Idle,
     kAppState_Transmit,
+    kAppState_ReceivePlayback,
     kAppState_Draining,
     kAppState_FaultMuted
 } app_state_t;

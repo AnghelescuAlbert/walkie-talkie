@@ -63,6 +63,35 @@ void BOARD_InitBootPins(void);
 #define BOARD_INITPINS_SW2_PIN_MASK (1U << 29U)      /*!<@brief PORT pin mask */
                                                      /* @} */
 
+/*! @name PORT3_14 (number 36), NRF_CE
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITPINS_NRF_CE_GPIO GPIO3                /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITPINS_NRF_CE_INIT_GPIO_VALUE 0U        /*!<@brief GPIO output initial state */
+#define BOARD_INITPINS_NRF_CE_GPIO_PIN 14U              /*!<@brief GPIO pin number */
+#define BOARD_INITPINS_NRF_CE_GPIO_PIN_MASK (1U << 14U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITPINS_NRF_CE_PORT PORT3                /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITPINS_NRF_CE_PIN 14U                   /*!<@brief PORT pin number */
+#define BOARD_INITPINS_NRF_CE_PIN_MASK (1U << 14U)      /*!<@brief PORT pin mask */
+                                                        /* @} */
+
+/*! @name PORT3_15 (number 35), NRF_IRQ
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITPINS_NRF_IRQ_GPIO GPIO3                /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITPINS_NRF_IRQ_GPIO_PIN 15U              /*!<@brief GPIO pin number */
+#define BOARD_INITPINS_NRF_IRQ_GPIO_PIN_MASK (1U << 15U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITPINS_NRF_IRQ_PORT PORT3                /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITPINS_NRF_IRQ_PIN 15U                   /*!<@brief PORT pin number */
+#define BOARD_INITPINS_NRF_IRQ_PIN_MASK (1U << 15U)      /*!<@brief PORT pin mask */
+                                                         /* @} */
+
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *

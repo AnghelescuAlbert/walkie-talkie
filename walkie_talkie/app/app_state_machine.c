@@ -14,9 +14,13 @@ static bool AppStateMachine_IsAllowed(app_state_t current, app_state_t next)
         case kAppState_Startup:
             return next == kAppState_Idle;
         case kAppState_Idle:
-            return next == kAppState_Transmit;
+            // From Idle, we can start transmitting (PTT) or receiving (packet arrived)
+            return (next == kAppState_Transmit) || (next == kAppState_ReceivePlayback);
         case kAppState_Transmit:
-            return next == kAppState_Draining;
+            return (next == kAppState_Draining) || (next == kAppState_Idle);
+        case kAppState_ReceivePlayback:
+            // From Receive, we can go back to Idle (timeout) or switch to Transmit (PTT takes priority)
+            return (next == kAppState_Idle) || (next == kAppState_Transmit);
         case kAppState_Draining:
             return next == kAppState_Idle;
         case kAppState_FaultMuted:

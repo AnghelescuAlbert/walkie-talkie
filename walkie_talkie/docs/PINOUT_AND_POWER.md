@@ -8,6 +8,9 @@
 | Microphone input | ADC0_A13 | P3_30 | `BOARD_MIC_ADC_CHANNEL` = 13 | Generated pin mux inspected |
 | Audio UART TX | LPUART0_TXD | P0_3 | `BOARD_AUDIO_UART` | Generated pin mux inspected |
 | Audio UART RX | LPUART0_RXD | P0_2 | Not used by this demo | Generated pin mux inspected |
+| nRF24 SPI | LPSPI1 | P2_12/P2_16/P2_13/P2_6 | `BOARD_NRF24_SPI` | Generated pin mux inspected |
+| nRF24 CE | GPIO3_14 | P3_14 | `BOARD_NRF24_CE_GPIO` | Generated pin mux inspected |
+| nRF24 IRQ | GPIO3_15 | P3_15 | `BOARD_NRF24_IRQ_GPIO` | Generated pin mux inspected |
 
 The generated MCUXpresso sources configure the pin mux and initialize ADC0.
 Hand-written platform/driver code configures the LPTMR0-to-ADC0 trigger,

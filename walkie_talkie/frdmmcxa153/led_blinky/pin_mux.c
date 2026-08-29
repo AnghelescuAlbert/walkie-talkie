@@ -15,6 +15,8 @@ processor_version: 26.06.20
 pin_labels:
 - {pin_num: '38', pin_signal: P3_12/LPUART2_RTS_B/CT1_MAT2/PWM0_X0, label: LED_RED, identifier: LED_RED}
 - {pin_num: '32', pin_signal: P3_29/WUU0_IN27/ISPMODE_N/CT_INP3/ADC0_A14, label: SW2, identifier: SW2}
+- {pin_num: '36', pin_signal: P3_14/WUU0_IN25/LPUART2_RXD/CT_INP6/PWM0_X2, label: NRF_CE, identifier: NRF_CE}
+- {pin_num: '35', pin_signal: P3_15/LPUART2_TXD/CT_INP7, label: NRF_IRQ, identifier: NRF_IRQ}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -53,6 +55,9 @@ BOARD_InitPins:
   - {pin_num: '24', peripheral: LPSPI1, signal: IN, pin_signal: P2_16/LPSPI1_SDI/LPUART1_RTS_B/CT0_MAT2/ADC0_A6}
   - {pin_num: '23', peripheral: LPSPI1, signal: OUT, pin_signal: P2_13/TRIG_IN8/LPSPI1_SDO/LPUART1_TXD/CT0_MAT1}
   - {pin_num: '20', peripheral: LPSPI1, signal: PCS1, pin_signal: P2_6/TRIG_OUT4/LPSPI1_PCS1/CT_INP18/CT1_MAT2/ADC0_A3}
+  - {pin_num: '36', peripheral: GPIO3, signal: 'GPIO, 14', pin_signal: P3_14/WUU0_IN25/LPUART2_RXD/CT_INP6/PWM0_X2, direction: OUTPUT}
+  - {pin_num: '36', peripheral: WUU0, signal: 'P, 25', pin_signal: P3_14/WUU0_IN25/LPUART2_RXD/CT_INP6/PWM0_X2, identifier: ''}
+  - {pin_num: '35', peripheral: GPIO3, signal: 'GPIO, 15', pin_signal: P3_15/LPUART2_TXD/CT_INP7, direction: INPUT, gpio_per_interrupt: kGPIO_InterruptFallingEdge}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -185,6 +190,26 @@ void BOARD_InitPins(void)
     /* PORT3_12 (pin 38) is configured as P3_12 */
     PORT_SetPinConfig(BOARD_INITPINS_LED_RED_PORT, BOARD_INITPINS_LED_RED_PIN, &LED_RED);
 
+    /* PORT3_14 (pin 36) is configured as P3_14, WUU0_IN25 */
+    PORT_SetPinMux(BOARD_INITPINS_NRF_CE_PORT, BOARD_INITPINS_NRF_CE_PIN, kPORT_MuxAlt0);
+
+    PORT3->PCR[14] = ((PORT3->PCR[14] &
+                       /* Mask bits to zero which are setting */
+                       (~(PORT_PCR_IBE_MASK)))
+
+                      /* Input Buffer Enable: Enables. */
+                      | PORT_PCR_IBE(PCR_IBE_ibe1));
+
+    /* PORT3_15 (pin 35) is configured as P3_15 */
+    PORT_SetPinMux(BOARD_INITPINS_NRF_IRQ_PORT, BOARD_INITPINS_NRF_IRQ_PIN, kPORT_MuxAlt0);
+
+    PORT3->PCR[15] = ((PORT3->PCR[15] &
+                       /* Mask bits to zero which are setting */
+                       (~(PORT_PCR_IBE_MASK)))
+
+                      /* Input Buffer Enable: Enables. */
+                      | PORT_PCR_IBE(PCR_IBE_ibe1));
+
     PORT3->PCR[29] = ((PORT3->PCR[29] &
                        /* Mask bits to zero which are setting */
                        (~(PORT_PCR_MUX_MASK | PORT_PCR_IBE_MASK)))
@@ -212,12 +237,29 @@ void BOARD_InitPins(void)
     /* Initialize GPIO functionality on pin PIO3_12 (pin 38)  */
     GPIO_PinInit(BOARD_INITPINS_LED_RED_GPIO, BOARD_INITPINS_LED_RED_PIN, &LED_RED_config);
 
+    gpio_pin_config_t NRF_CE_config = {
+        .pinDirection = kGPIO_DigitalOutput,
+        .outputLogic = 0U
+    };
+    /* Initialize GPIO functionality on pin PIO3_14 (pin 36)  */
+    GPIO_PinInit(BOARD_INITPINS_NRF_CE_GPIO, BOARD_INITPINS_NRF_CE_PIN, &NRF_CE_config);
+
+    gpio_pin_config_t NRF_IRQ_config = {
+        .pinDirection = kGPIO_DigitalInput,
+        .outputLogic = 0U
+    };
+    /* Initialize GPIO functionality on pin PIO3_15 (pin 35)  */
+    GPIO_PinInit(BOARD_INITPINS_NRF_IRQ_GPIO, BOARD_INITPINS_NRF_IRQ_PIN, &NRF_IRQ_config);
+
     gpio_pin_config_t SW2_config = {
         .pinDirection = kGPIO_DigitalInput,
         .outputLogic = 0U
     };
     /* Initialize GPIO functionality on pin PIO3_29 (pin 32)  */
     GPIO_PinInit(BOARD_INITPINS_SW2_GPIO, BOARD_INITPINS_SW2_PIN, &SW2_config);
+
+    /* Interrupt configuration on GPIO3_15 (pin 35): Interrupt on falling edge */
+    GPIO_SetPinInterruptConfig(BOARD_INITPINS_NRF_IRQ_GPIO, BOARD_INITPINS_NRF_IRQ_PIN, kGPIO_InterruptFallingEdge);
 
     /* Interrupt configuration on GPIO3_29 (pin 32): Interrupt on falling edge */
     GPIO_SetPinInterruptConfig(BOARD_INITPINS_SW2_GPIO, BOARD_INITPINS_SW2_PIN, kGPIO_InterruptFallingEdge);

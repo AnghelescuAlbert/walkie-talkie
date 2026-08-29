@@ -18,6 +18,23 @@ factual, and useful to the next agent. Do not delete or rewrite prior entries.
 
 ## Entries
 
+### 2026-08-12 — nRF24 SPI Integration Agent
+
+- Request: Initialize LPSPI1, implement nRF24 driver wrappers, and perform register readback test.
+- Changed: `platform/platform_init.[ch]`, `CMakeLists.txt`, `led_blinky.c`, added `tests/hardware/nrf24_test.[ch]`.
+- Implemented: Configured `LPSPI1` in `Platform_InitRadioRouting()` including clocks and resets. Remuxed `P2_6` from hardware `LPSPI1_PCS1` back to `GPIO2` to allow manual CSN control in the nRF24 driver. Created a hardware test to read `CONFIG` and `RF_SETUP` registers.
+- Verified: User flashed firmware; `Nrf24Test_Run` successfully initialized SPI, drove manual CSN, and read back the expected `0x0E` from the `RF_SETUP` register, passing the Phase 6 gate.
+- Open: None.
+- Next: Move to Phase 7: implement the `radio_link.c` service and voice packet framing to exchange audio between two boards.
+### 2026-08-12 — Gentle Audio Filtering Agent
+
+- Request: Implement a gentle, non-aggressive software low-pass filter on captured audio.
+- Changed: `tests/hardware/speaker_test.c`.
+- Implemented: Added a gentle first-order IIR LPF ($y[n] = 0.75 \cdot x[n] + 0.25 \cdot y[n-1]$) in `speaker_test.c` during recording to roll off high frequency noise near Nyquist while preserving speech clarity.
+- Verified: Debug preset configured and compiled successfully (85.22% SRAM0 footprint).
+- Open: None.
+- Next: Flash the board and test the voice quality with the gentle low-pass filter.
+
 ### 2026-08-11 — nRF24 and Audio Compression Agent
 
 - Request: Fix microphone capture speed, prepare code for nRF24 (SPI driver and pins), implement 8-bit A-law compression, and test it in speaker_test.
@@ -75,3 +92,10 @@ factual, and useful to the next agent. Do not delete or rewrite prior entries.
   timing values, RTOS choice, and electrical approvals remain unresolved.
 - Next: Complete Phase 0 by documenting the verified SDK build command and
   official pin/power facts in `walkie_talkie/docs/PINOUT_AND_POWER.md`.
+
+- **Date:** 2026-08-12 (Agent: Antigravity)
+- **Task:** Finalize Phase 5 and architect Phase 6 (nRF24L01+ Integration)
+- **Files Changed:** `config/board_bindings.h`, `docs/PINOUT_AND_POWER.md`
+- **Implementation:** Drafted the RF architecture and flow in `nrf24_rf_spec.md`. Updated board bindings and pinout docs with the finalized CE (P3_14) and IRQ (P3_15) pins. Verified compilation without errors.
+- **Verification:** Built the project locally (`cmake --build debug`).
+- **Assumptions/Next Step:** The MCUXpresso config for LPSPI1, CE (GPIO3_14), and IRQ (GPIO3_15) is fully generated. Next agent must initialize LPSPI1 in the platform code, populate `drivers/nrf24l01.c` with SPI read/write wrappers, and perform a register readback test as the Phase 6 hardware gate.
