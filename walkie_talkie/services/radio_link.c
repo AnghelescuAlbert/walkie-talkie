@@ -62,14 +62,22 @@ project_status_t RadioLink_StopTransmit(void)
     {
         // Send one empty packet to signal end of stream
         voice_packet_t eos_packet;
-        VoicePacket_Build(&eos_packet, s_state.current_session_id, ++s_state.last_tx_sequence, NULL, 0);
+        VoicePacket_Build(&eos_packet, s_state.current_session_id, s_state.last_tx_sequence++, NULL, 0);
+        // WritePayload handles CE internally
         Nrf24_WritePayload(&s_radio, (const uint8_t *)&eos_packet, sizeof(eos_packet));
         
-        // Pulse CE to transmit the EOS packet
-        Nrf24_CeHigh(&s_radio);
-        // Small delay (minimum 10us for CE pulse)
-        for (volatile int i = 0; i < 500; i++) {}
-        Nrf24_CeLow(&s_radio);
+        // Wait for EOS packet to go out
+        uint32_t timeout = 0;
+        while (timeout < 50000)
+        {
+            uint8_t status_reg = Nrf24_GetStatus(&s_radio);
+            if (status_reg & (NRF24_FLAG_TX_DS | NRF24_FLAG_MAX_RT))
+            {
+                Nrf24_ClearInterrupts(&s_radio, NRF24_FLAG_TX_DS | NRF24_FLAG_MAX_RT);
+                break;
+            }
+            timeout++;
+        }
     }
     
     s_state.is_transmitting = false;
@@ -170,24 +178,28 @@ project_status_t RadioLink_ProcessReceive(int16_t *pcm_out, uint8_t *samples_rec
     uint8_t sid = VoicePacket_GetSessionId(&packet);
     if (sid != s_state.current_session_id)
     {
-        // New session
+        // New session - reset tracking
         s_state.current_session_id = sid;
         s_state.last_rx_sequence = packet.sequence;
     }
     else
     {
-        // Check for missed packets
-        uint16_t expected_seq = s_state.last_rx_sequence + 1;
-        if (packet.sequence != expected_seq)
+        // Check for missed packets.
+        // CRITICAL: sequence is uint8_t on the wire (wraps 255->0).
+        // Use uint8_t subtraction so the wrap is handled correctly.
+        uint8_t expected = (uint8_t)(s_state.last_rx_sequence + 1U);
+        uint8_t got      = packet.sequence;
+        if (got != expected)
         {
-            s_state.dropped_packets += (uint32_t)(packet.sequence - expected_seq);
+            uint8_t gap = (uint8_t)(got - expected); // correct even on wrap
+            s_state.dropped_packets += gap;
         }
         s_state.last_rx_sequence = packet.sequence;
     }
 
     if (packet.length == 0)
     {
-        // EOS packet received
+        // EOS packet received - signal clean end of stream
         return kProjectStatus_NoData; 
     }
 

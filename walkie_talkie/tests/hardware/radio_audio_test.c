@@ -115,7 +115,7 @@ project_status_t RadioAudioTest_Run(void)
     PRINTF("[TEST] Initialization complete. Streaming mode active.\r\n");
     PRINTF("[TEST] Press SW2 to Transmit. Release to Listen.\r\n");
 
-    int16_t audio_buf[32]; 
+    int16_t audio_buf[VOICE_PACKET_MAX_AUDIO]; 
     bool playback_started = false;
 
     // Start with receiver active
@@ -175,7 +175,9 @@ project_status_t RadioAudioTest_Run(void)
             
             if (status == kProjectStatus_Ok && samples_read > 0)
             {
-                static int16_t prev_y = 0;
+                // DC Blocking Filter variables
+                static int32_t prev_x = 0;
+                static int32_t prev_y = 0;
                 
                 for (size_t chunk_start = 0; chunk_start < samples_read; chunk_start += VOICE_PACKET_MAX_AUDIO)
                 {
@@ -184,10 +186,22 @@ project_status_t RadioAudioTest_Run(void)
                     
                     for (size_t i = 0; i < chunk_size; i++)
                     {
-                        int16_t pcm = MicrophoneAdc_RawToPcm16(raw_samples[chunk_start + i]);
-                        int32_t y = (pcm * 3) / 4 + (prev_y * 1) / 4;
-                        prev_y = (int16_t)y;
-                        audio_buf[i] = (int16_t)y;
+                        int32_t x = MicrophoneAdc_RawToPcm16(raw_samples[chunk_start + i]);
+                        
+                        // High-Pass Filter (DC Blocker): y[n] = x[n] - x[n-1] + R * y[n-1]
+                        // R = 63/64 = 0.984
+                        int32_t y = x - prev_x + prev_y - (prev_y / 64);
+                        
+                        prev_x = x;
+                        prev_y = y;
+                        
+                        // Apply a mild volume reduction (e.g. 70%) to prevent PAM8403 clipping
+                        // and clamp to 16-bit range.
+                        int32_t out_val = (y * 7) / 10;
+                        if (out_val > 32767) out_val = 32767;
+                        if (out_val < -32768) out_val = -32768;
+                        
+                        audio_buf[i] = (int16_t)out_val;
                     }
                     RadioLink_TransmitAudio(audio_buf, (uint8_t)chunk_size);
                 }
@@ -198,30 +212,41 @@ project_status_t RadioAudioTest_Run(void)
         {
             uint8_t samples_rx = 0;
             project_status_t status;
-            static uint16_t last_seq = 0;
+            static uint8_t last_seq = 0;
+            static uint8_t last_session = 0xFF;
             
             while ((status = RadioLink_ProcessReceive(audio_buf, &samples_rx)) == kProjectStatus_Ok && samples_rx > 0)
             {
                 radio_link_state_t rstate;
                 RadioLink_GetState(&rstate);
                 
-                // Sequence-based silence padding
-                if (rstate.last_rx_sequence != (uint16_t)(last_seq + 1) && last_seq != 0)
+                // Detect new session (transmitter re-keyed) and reset tracker
+                if (rstate.current_session_id != last_session)
                 {
-                    uint16_t dropped = rstate.last_rx_sequence - last_seq - 1;
-                    if (dropped > 100) dropped = 100; // Cap padding to prevent buffer overflows
+                    last_session = rstate.current_session_id;
+                    last_seq = (uint8_t)rstate.last_rx_sequence;
+                }
+                
+                // Sequence-based silence padding.
+                // CRITICAL: sequence is uint8_t on the wire (wraps 255->0).
+                uint8_t expected = (uint8_t)(last_seq + 1U);
+                uint8_t got = (uint8_t)rstate.last_rx_sequence;
+                if (got != expected)
+                {
+                    uint8_t dropped = (uint8_t)(got - expected); // correct on wrap
+                    if (dropped > 20) dropped = 20; // Cap to prevent buffer floods (~11ms)
                     
-                    for (uint16_t p = 0; p < dropped; p++)
+                    for (uint8_t p = 0; p < dropped; p++)
                     {
                         for (uint8_t i = 0; i < VOICE_PACKET_MAX_AUDIO; i++)
                         {
-                            PushToStreamBuffer(0);
+                            PushToStreamBuffer(0); // Insert silence
                         }
                     }
                 }
-                last_seq = rstate.last_rx_sequence;
+                last_seq = (uint8_t)rstate.last_rx_sequence;
                 
-                // Decode incoming audio and push to stream
+                // Push decoded audio to stream buffer
                 for (uint8_t i = 0; i < samples_rx; i++)
                 {
                     PushToStreamBuffer(audio_buf[i]);
@@ -253,5 +278,8 @@ project_status_t RadioAudioTest_Run(void)
                 }
             }
         }
+        
+        // Discard Application events (e.g. from ISRs) to prevent memory leak
+        (void)AppEvents_TakeAll();
     }
 }
