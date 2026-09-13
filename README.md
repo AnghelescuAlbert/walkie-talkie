@@ -530,6 +530,7 @@ TODO: Add links or attach:
 - ChangeLog;
 - test logs;
 - demo video;
+https://youtube.com/shorts/nr1cfUHDGxQ?is=DoZpNHxcZau92Ic3
 - final presentation.
 
 ## 11. Project Journal
