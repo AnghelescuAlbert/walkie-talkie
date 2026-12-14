@@ -99,3 +99,16 @@ factual, and useful to the next agent. Do not delete or rewrite prior entries.
 - **Implementation:** Drafted the RF architecture and flow in `nrf24_rf_spec.md`. Updated board bindings and pinout docs with the finalized CE (P3_14) and IRQ (P3_15) pins. Verified compilation without errors.
 - **Verification:** Built the project locally (`cmake --build debug`).
 - **Assumptions/Next Step:** The MCUXpresso config for LPSPI1, CE (GPIO3_14), and IRQ (GPIO3_15) is fully generated. Next agent must initialize LPSPI1 in the platform code, populate `drivers/nrf24l01.c` with SPI read/write wrappers, and perform a register readback test as the Phase 6 hardware gate.
+
+### 2026-12-14 — Claude Code (Opus 5.5)
+
+- Request: Remove files that should not be on GitHub.
+- Changed: `walkie_talkie/.gitignore`, this log; untracked (kept on disk)
+  `__repo__` SDK symlink, six `*.bak` files, `cfg_tools/cfg_require.json.processed`,
+  `cfg_tools/project_info.json`, and `tests/host/__pycache__/`.
+- Implemented: Added ignore rules so these files stay untracked.
+- Verified: `git grep` found no references to the removed files; no build run
+  (no source changes).
+- Open: Old commits still contain local `/home/...` paths; `mcux_include.json`
+  and `led_blinky.mex` still hold local paths by choice.
+- Next: None required.

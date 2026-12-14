@@ -1,2 +1,7 @@
 debug
 .vscode
+*.bak
+__repo__
+*.processed
+cfg_tools/project_info.json
+__pycache__/
